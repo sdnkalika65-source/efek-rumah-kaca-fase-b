@@ -1,0 +1,3639 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Si Bumi Demam! Petualangan Efek Rumah Kaca</title>
+  <meta name="description" content="Media Pembelajaran Interaktif IPAS Kelas 4 SD tentang Efek Rumah Kaca untuk Papan Interaktif Digital (PID)." />
+  <meta property="og:title" content="Si Bumi Demam! Petualangan Efek Rumah Kaca" />
+  <meta property="og:description" content="Petualangan belajar interaktif IPAS Kelas 4 SD tentang Efek Rumah Kaca." />
+  <meta property="og:type" content="website" />
+  <!-- Font bulat ramah anak (otomatis memakai font sistem bulat jika offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-sky-top: #7dd3fc;
+      --bg-sky-mid: #bae6fd;
+      --bg-sky-bot: #f0f9ff;
+      --ink-dark: #0f172a;
+      --ink-mid: #334155;
+      --ink-soft: #475569;
+      --sun-yellow: #facc15;
+      --sun-orange: #f97316;
+      --leaf-green: #22c55e;
+      --leaf-dark: #15803d;
+      --sky-blue: #0ea5e9;
+      --sky-dark: #0369a1;
+      --coral: #f43f5e;
+      --card-bg: #ffffff;
+      --shadow-card: 0 12px 32px rgba(14, 116, 144, 0.14);
+      --font-display: 'Fredoka', 'Trebuchet MS', 'Comic Sans MS', ui-rounded, sans-serif;
+      --font-body: 'Nunito', 'Trebuchet MS', ui-rounded, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    input, textarea {
+      user-select: text;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      font-family: var(--font-body);
+      color: var(--ink-dark);
+      background: linear-gradient(180deg, #0c4a6e 0%, #0369a1 50%, #075985 100%);
+      touch-action: manipulation;
+    }
+
+    #app-viewport {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Panggung presentasi tetap 16:9 (1600x900) yang otomatis menyesuaikan layar PID 1366x768 hingga 4K */
+    #stage {
+      width: 1600px;
+      height: 900px;
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(175deg, var(--bg-sky-top) 0%, var(--bg-sky-mid) 45%, var(--bg-sky-bot) 100%);
+      border-radius: 24px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.4);
+      display: flex;
+      flex-direction: column;
+      transform-origin: center center;
+      transition: background 0.6s ease;
+    }
+
+    #stage.theme-warm {
+      background: linear-gradient(175deg, #fde047 0%, #fed7aa 45%, #fff7ed 100%);
+    }
+    #stage.theme-hot {
+      background: linear-gradient(175deg, #fb923c 0%, #fecdd3 52%, #fff1f2 100%);
+    }
+    #stage.theme-green {
+      background: linear-gradient(175deg, #86efac 0%, #bbf7d0 45%, #f0fdf4 100%);
+    }
+    #stage.theme-reward {
+      background: linear-gradient(175deg, #1e1b4b 0%, #312e81 48%, #1e3a8a 100%);
+      color: #ffffff;
+    }
+
+    /* Lapisan awan latar belakang */
+    .bg-clouds {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .cloud-float {
+      position: absolute;
+      opacity: 0.75;
+      animation: cloudDrift 34s linear infinite;
+    }
+    .cloud-float.c2 { top: 80px; left: -240px; animation-duration: 42s; animation-delay: -12s; opacity: 0.55; }
+    .cloud-float.c3 { top: 150px; left: -280px; animation-duration: 50s; animation-delay: -26s; opacity: 0.45; }
+    @keyframes cloudDrift {
+      from { transform: translateX(-260px); }
+      to { transform: translateX(1860px); }
+    }
+
+    /* Header ringkas di bagian atas */
+    #top-bar {
+      position: relative;
+      z-index: 10;
+      height: 58px;
+      padding: 8px 28px 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+    .top-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-size: 25px;
+      font-weight: 700;
+      color: #0c4a6e;
+      white-space: nowrap;
+    }
+    #stage.theme-reward .top-brand { color: #fef08a; }
+
+    .top-progress-wrap {
+      flex: 1;
+      max-width: 520px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .top-progress-track {
+      flex: 1;
+      height: 15px;
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 2px solid rgba(14, 165, 233, 0.35);
+    }
+    .top-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #22c55e, #0ea5e9);
+      border-radius: 999px;
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .top-progress-label {
+      font-size: 19px;
+      font-weight: 800;
+      color: #0c4a6e;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+    #stage.theme-reward .top-progress-label { color: #e0f2fe; }
+
+    .student-tag {
+      font-size: 19px;
+      font-weight: 800;
+      color: #0369a1;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 6px 16px;
+      border-radius: 14px;
+      border: 2px solid rgba(14, 165, 233, 0.25);
+      white-space: nowrap;
+      max-width: 320px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Area Konten Slide Utama */
+    #slide-viewport {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      min-height: 0;
+      padding: 8px 28px 6px 28px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide-anim {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      animation: slideEnter 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes slideEnter {
+      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Tipografi besar terbaca dari belakang kelas */
+    .h-title {
+      font-family: var(--font-display);
+      font-size: 54px;
+      line-height: 1.1;
+      font-weight: 700;
+      margin: 0;
+      color: #0c4a6e;
+      text-wrap: balance;
+    }
+    .h-slide {
+      font-family: var(--font-display);
+      font-size: 46px;
+      line-height: 1.15;
+      font-weight: 700;
+      margin: 0 0 6px 0;
+      color: #0c4a6e;
+    }
+    .p-body {
+      font-size: 26px;
+      line-height: 1.38;
+      font-weight: 700;
+      color: var(--ink-mid);
+      margin: 0;
+    }
+    .p-sub {
+      font-size: 22px;
+      line-height: 1.35;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin: 0;
+    }
+
+    /* Tombol Game 3D Menggembung (minimal tinggi 64px untuk sentuhan jari/pena PID) */
+    .btn-3d {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 64px;
+      padding: 10px 26px;
+      border: none;
+      border-radius: 20px;
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      cursor: pointer;
+      color: #ffffff;
+      background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+      box-shadow: 0 6px 0 #0369a1, 0 10px 18px rgba(3, 105, 161, 0.24);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn-3d:hover { filter: brightness(1.06); }
+    .btn-3d:active, .btn-3d.pressed {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #0369a1, 0 4px 10px rgba(3, 105, 161, 0.2);
+    }
+    .btn-3d:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      filter: grayscale(0.4);
+    }
+    .btn-3d:disabled:active { transform: none; }
+
+    .btn-green {
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+      box-shadow: 0 6px 0 #15803d, 0 10px 20px rgba(21, 128, 61, 0.26);
+    }
+    .btn-green:active { box-shadow: 0 2px 0 #15803d; }
+
+    .btn-orange {
+      background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%);
+      box-shadow: 0 6px 0 #c2410c, 0 10px 20px rgba(194, 65, 12, 0.26);
+    }
+    .btn-orange:active { box-shadow: 0 2px 0 #c2410c; }
+
+    .btn-yellow {
+      color: #422006;
+      background: linear-gradient(180deg, #fde047 0%, #eab308 100%);
+      box-shadow: 0 6px 0 #ca8a04, 0 10px 18px rgba(202, 138, 4, 0.26);
+    }
+    .btn-yellow:active { box-shadow: 0 2px 0 #ca8a04; }
+
+    .btn-coral {
+      background: linear-gradient(180deg, #fb7185 0%, #e11d48 100%);
+      box-shadow: 0 6px 0 #9f1239, 0 10px 18px rgba(159, 18, 57, 0.24);
+    }
+    .btn-coral:active { box-shadow: 0 2px 0 #9f1239; }
+
+    .btn-white {
+      color: #0c4a6e;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+      box-shadow: 0 6px 0 #94a3b8, 0 8px 16px rgba(15, 23, 42, 0.14);
+      border: 2px solid #e2e8f0;
+    }
+    .btn-white:active { box-shadow: 0 2px 0 #94a3b8; }
+
+    .btn-giant {
+      min-height: 76px;
+      padding: 14px 36px;
+      font-size: 29px;
+      border-radius: 26px;
+    }
+
+    /* Kartu putih bersih dengan elevasi tunggal */
+    .card-panel {
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 26px;
+      border: 3px solid rgba(255, 255, 255, 0.95);
+      box-shadow: var(--shadow-card);
+      padding: 20px 24px;
+    }
+
+    /* Jalur Maskot Bumi & Balon Ucapan (bar terdedikasi, tidak pernah menimpa isi slide) */
+    #mascot-dock {
+      position: relative;
+      z-index: 25;
+      height: 86px;
+      padding: 2px 28px 6px 28px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+      transition: opacity 0.25s ease;
+    }
+    #mascot-dock.hidden-dock {
+      display: none;
+    }
+    .mascot-avatar-btn {
+      width: 82px;
+      height: 82px;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      flex-shrink: 0;
+      filter: drop-shadow(0 6px 10px rgba(3, 105, 161, 0.22));
+      transition: transform 0.2s ease;
+      animation: mascotBob 3.2s ease-in-out infinite;
+    }
+    .mascot-avatar-btn:active { transform: scale(0.92); }
+    @keyframes mascotBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .speech-bubble {
+      background: rgba(255, 255, 255, 0.96);
+      color: #0f172a;
+      border: 3px solid #38bdf8;
+      border-radius: 20px;
+      padding: 10px 22px;
+      font-size: 21px;
+      line-height: 1.3;
+      font-weight: 800;
+      box-shadow: 0 6px 16px rgba(14, 116, 144, 0.14);
+      flex: 1;
+    }
+    .speech-bubble.mood-hot { border-color: #fb7185; background: #fff1f2; color: #881337; }
+    .speech-bubble.mood-proud { border-color: #22c55e; background: #f0fdf4; color: #14532d; }
+
+    /* Bar Menu Bawah yang Selalu Terlihat */
+    #bottom-nav {
+      position: relative;
+      z-index: 30;
+      height: 86px;
+      padding: 8px 28px 12px 28px;
+      background: rgba(255, 255, 255, 0.92);
+      border-top: 3px solid rgba(186, 230, 253, 0.95);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      flex-shrink: 0;
+    }
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .nav-btn {
+      min-height: 64px;
+      padding: 10px 24px;
+      font-size: 23px;
+      border-radius: 20px;
+    }
+
+    /* Overlay Modal Peta Menu & Panduan */
+    .modal-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 36px;
+      animation: fadeOverlay 0.2s ease;
+    }
+    .modal-overlay.open { display: flex; }
+    @keyframes fadeOverlay {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .modal-box {
+      width: 100%;
+      max-width: 1320px;
+      max-height: 820px;
+      background: #f0f9ff;
+      border-radius: 34px;
+      border: 5px solid #ffffff;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      padding: 28px 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      overflow: hidden;
+    }
+
+    /* Kartu Peta Menu */
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .map-card {
+      background: #ffffff;
+      border-radius: 24px;
+      border: 3px solid #bae6fd;
+      padding: 20px 18px;
+      min-height: 185px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      cursor: pointer;
+      position: relative;
+      box-shadow: 0 8px 0 #bae6fd;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+    }
+    .map-card:hover { transform: translateY(-3px); border-color: #0ea5e9; }
+    .map-card:active { transform: translateY(4px); box-shadow: 0 2px 0 #bae6fd; }
+    .map-card.active-section {
+      border-color: #f97316;
+      background: #fff7ed;
+      box-shadow: 0 8px 0 #fdba74;
+    }
+    .map-card.visited-section {
+      border-color: #22c55e;
+      box-shadow: 0 8px 0 #86efac;
+    }
+    .map-star {
+      position: absolute;
+      top: 12px;
+      right: 14px;
+      font-size: 28px;
+    }
+    .map-icon { font-size: 50px; line-height: 1; }
+    .map-title {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 700;
+      color: #0c4a6e;
+    }
+    .map-sub {
+      font-size: 18px;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    /* Utilitas Grid & Komponen Slide */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; height: 100%; align-items: stretch; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+    /* Input besar ramah anak/PID */
+    .input-big {
+      width: 100%;
+      height: 68px;
+      padding: 0 22px;
+      font-family: var(--font-body);
+      font-size: 26px;
+      font-weight: 800;
+      color: #0f172a;
+      background: #ffffff;
+      border: 4px solid #7dd3fc;
+      border-radius: 20px;
+      outline: none;
+    }
+    .input-big:focus { border-color: #0284c7; box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.25); }
+
+    /* Kartu Pilihan Kuis */
+    .quiz-option {
+      background: #ffffff;
+      border: 4px solid #bae6fd;
+      border-radius: 26px;
+      padding: 18px 20px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      box-shadow: 0 8px 0 #bae6fd;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.2s ease, border-color 0.2s ease;
+      min-height: 140px;
+    }
+    .quiz-option:hover { border-color: #0ea5e9; transform: translateY(-2px); }
+    .quiz-option:active { transform: translateY(5px); box-shadow: 0 2px 0 #bae6fd; }
+    .quiz-option.selected-neutral {
+      border-color: #0284c7;
+      background: #e0f2fe;
+      box-shadow: 0 8px 0 #38bdf8;
+    }
+    .quiz-option.is-correct {
+      border-color: #16a34a;
+      background: #dcfce7;
+      box-shadow: 0 8px 0 #4ade80;
+    }
+    .quiz-option.is-wrong {
+      border-color: #f43f5e;
+      background: #ffe4e6;
+      box-shadow: 0 8px 0 #fda4af;
+    }
+
+    /* Slider Besar Ramah Sentuhan */
+    input[type="range"].big-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 24px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8 0%, #4ade80 50%, #fb7185 100%);
+      outline: none;
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+      cursor: pointer;
+    }
+    input[type="range"].big-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 6px solid #0284c7;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      cursor: pointer;
+    }
+    input[type="range"].big-slider::-moz-range-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 6px solid #0284c7;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      cursor: pointer;
+    }
+
+    /* Drag & Drop */
+    .drag-chip {
+      touch-action: none;
+      cursor: grab;
+      user-select: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .drag-chip.is-dragging {
+      cursor: grabbing;
+      z-index: 999 !important;
+      transform: scale(1.06) rotate(-1deg);
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.28) !important;
+    }
+    .drop-zone {
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+    .drop-zone.drop-hover {
+      transform: scale(1.02);
+      border-style: solid !important;
+      filter: brightness(1.03);
+    }
+
+    /* Tab Simulasi */
+    .sim-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-shrink: 0;
+    }
+    .sim-tab-btn {
+      flex: 1;
+      min-height: 58px;
+      padding: 8px 14px;
+      border-radius: 18px;
+      border: 3px solid #bae6fd;
+      background: rgba(255, 255, 255, 0.86);
+      font-family: var(--font-display);
+      font-size: 21px;
+      font-weight: 700;
+      color: #0369a1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 5px 0 #bae6fd;
+      transition: all 0.14s ease;
+      white-space: nowrap;
+    }
+    .sim-tab-btn.active {
+      background: linear-gradient(180deg, #fb923c 0%, #ea580c 100%);
+      color: #ffffff;
+      border-color: #fdba74;
+      box-shadow: 0 5px 0 #c2410c;
+    }
+
+    /* Animasi SVG Tambahan */
+    @keyframes spinSlow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes sweatDrop {
+      0% { transform: translateY(0px); opacity: 0.95; }
+      80% { transform: translateY(20px); opacity: 0.9; }
+      100% { transform: translateY(26px); opacity: 0; }
+    }
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.75); opacity: 0; }
+      75% { transform: scale(1.04); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .anim-spin-slow { animation: spinSlow 24s linear infinite; transform-origin: center; }
+    .anim-sweat { animation: sweatDrop 1.4s ease-in infinite; }
+    .anim-pop { animation: popIn 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
+
+    /* Mode Cetak Sertifikat (window.print) */
+    @media print {
+      body, html { background: #ffffff !important; width: auto; height: auto; overflow: visible; }
+      #top-bar, #bottom-nav, #mascot-dock, .bg-clouds, .no-print, #modal-peta, #modal-panduan { display: none !important; }
+      #app-viewport, #stage {
+        width: 100% !important;
+        height: auto !important;
+        transform: none !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        border-radius: 0 !important;
+      }
+      #slide-viewport { padding: 0 !important; overflow: visible !important; }
+      .print-hide { display: none !important; }
+      .certificate-print-area {
+        width: 100% !important;
+        max-width: 900px !important;
+        margin: 20px auto !important;
+        box-shadow: none !important;
+        border: 8px solid #eab308 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app-viewport">
+    <div id="stage">
+      <!-- Lapisan Awan Bergerak -->
+      <div class="bg-clouds" aria-hidden="true">
+        <svg class="cloud-float" style="top:34px; left:120px;" width="180" height="86" viewBox="0 0 180 86">
+          <path d="M35 72 H145 C162 72 172 60 172 47 C172 34 161 24 148 24 C144 10 128 2 110 4 C99 -2 80 0 70 12 C56 10 42 20 40 34 C24 34 14 44 14 54 C14 64 23 72 35 72 Z" fill="white"/>
+        </svg>
+        <svg class="cloud-float c2" width="220" height="100" viewBox="0 0 180 86">
+          <path d="M35 72 H145 C162 72 172 60 172 47 C172 34 161 24 148 24 C144 10 128 2 110 4 C99 -2 80 0 70 12 C56 10 42 20 40 34 C24 34 14 44 14 54 C14 64 23 72 35 72 Z" fill="white"/>
+        </svg>
+        <svg class="cloud-float c3" width="160" height="76" viewBox="0 0 180 86">
+          <path d="M35 72 H145 C162 72 172 60 172 47 C172 34 161 24 148 24 C144 10 128 2 110 4 C99 -2 80 0 70 12 C56 10 42 20 40 34 C24 34 14 44 14 54 C14 64 23 72 35 72 Z" fill="white"/>
+        </svg>
+      </div>
+
+      <!-- Bar Atas Ringkas -->
+      <header id="top-bar">
+        <div class="top-brand" id="top-section-title">🌍 Si Bumi Demam!</div>
+        <div class="top-progress-wrap">
+          <div class="top-progress-track">
+            <div class="top-progress-fill" id="top-progress-fill"></div>
+          </div>
+          <div class="top-progress-label" id="top-progress-label">1 / 12</div>
+        </div>
+        <div class="student-tag" id="top-student-tag">Kelas 4 SD · IPAS</div>
+      </header>
+
+      <!-- Wadah Slide Utama -->
+      <main id="slide-viewport"></main>
+
+      <!-- Maskot Bumi Pemandu -->
+      <aside id="mascot-dock" aria-live="polite">
+        <button type="button" class="mascot-avatar-btn" id="mascot-btn" title="Sentuh Bumi untuk mendengarkan petunjuk">
+          <div id="mascot-svg-wrap"></div>
+        </button>
+        <div class="speech-bubble" id="mascot-bubble">
+          Halo! Ayo kita belajar tentang selimut Bumi bersama-sama!
+        </div>
+      </aside>
+
+      <!-- Bar Navigasi Bawah Ramah PID -->
+      <nav id="bottom-nav" aria-label="Navigasi Slide">
+        <div class="nav-group">
+          <button type="button" class="btn-3d btn-white nav-btn" id="btn-home">🏠 Beranda</button>
+          <button type="button" class="btn-3d nav-btn" id="btn-prev">◀ Mundur</button>
+          <button type="button" class="btn-3d btn-green nav-btn" id="btn-next">Maju ▶</button>
+        </div>
+        <div class="nav-group">
+          <button type="button" class="btn-3d btn-orange nav-btn" id="btn-map">🗺️ Peta Menu</button>
+          <button type="button" class="btn-3d btn-yellow nav-btn" id="btn-sound">🔊 Suara: Nyala</button>
+        </div>
+      </nav>
+
+      <!-- Modal Peta Menu -->
+      <div class="modal-overlay" id="modal-peta" role="dialog" aria-modal="true" aria-labelledby="peta-heading">
+        <div class="modal-box">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:16px;">
+            <div>
+              <h2 id="peta-heading" class="h-slide" style="font-size:40px; margin:0;">🗺️ Peta Petualangan</h2>
+              <p class="p-sub" style="font-size:21px;">Sentuh bagian mana saja untuk melompat! Bintang hijau menandakan bagian sudah kamu kunjungi.</p>
+            </div>
+            <div style="display:flex; gap:12px;">
+              <button type="button" class="btn-3d btn-white" id="btn-open-guide" style="font-size:21px; padding:10px 20px;">👩‍🏫 Panduan Guru</button>
+              <button type="button" class="btn-3d btn-coral" id="btn-close-peta">✖ Tutup</button>
+            </div>
+          </div>
+          <div class="map-grid" id="map-grid"></div>
+        </div>
+      </div>
+
+      <!-- Modal Panduan Guru & Unduh Offline -->
+      <div class="modal-overlay" id="modal-panduan" role="dialog" aria-modal="true" aria-labelledby="guide-heading">
+        <div class="modal-box" style="max-width:1100px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <h2 id="guide-heading" class="h-slide" style="font-size:38px; margin:0;">👩‍🏫 Panduan Singkat untuk Guru</h2>
+            <button type="button" class="btn-3d btn-coral" id="btn-close-guide">✖ Tutup</button>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px; font-size:20px; line-height:1.45; font-weight:700; color:#1e293b;">
+            <div class="card-panel" style="padding:20px;">
+              <div style="font-family:var(--font-display); font-size:26px; color:#0369a1; margin-bottom:8px;">🖥️ Cara Membuka di PID Kelas</div>
+              <p style="margin:0 0 8px 0;">1. Salin file HTML ini ke flashdisk atau komputer PID.</p>
+              <p style="margin:0 0 8px 0;">2. Klik dua kali file agar terbuka di Chrome/Edge, lalu tekan <strong>F11</strong> untuk layar penuh.</p>
+              <p style="margin:0;">3. Siswa dapat menyentuh tombol besar, menggeser slider, dan menyeret kartu bergantian dengan jari/pena PID.</p>
+            </div>
+            <div class="card-panel" style="padding:20px;">
+              <div style="font-family:var(--font-display); font-size:26px; color:#15803d; margin-bottom:8px;">✏️ Cara Mengubah Soal, Video &amp; Foto</div>
+              <p style="margin:0 0 8px 0;">1. Klik kanan file HTML → buka dengan <strong>Notepad / VS Code</strong>.</p>
+              <p style="margin:0 0 8px 0;">2. Cari bagian paling atas bertanda <code style="background:#e2e8f0; padding:2px 6px; border-radius:6px;">CONFIG_MPI</code>.</p>
+              <p style="margin:0;">3. Ubah teks soal, URL YouTube (format embed), atau tautan foto lokal/online lalu simpan.</p>
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; background:#dcfce7; border:3px solid #86efac; border-radius:20px; padding:16px 24px;">
+            <div style="font-size:21px; font-weight:800; color:#14532d;">
+              💾 Ingin menyimpan versi file tunggal offline untuk dipakai tanpa internet di kelas?
+            </div>
+            <button type="button" class="btn-3d btn-green" id="btn-download-offline">⬇ Unduh File HTML Offline</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Lightbox Galeri & Pembahasan -->
+      <div class="modal-overlay" id="modal-detail" role="dialog" aria-modal="true">
+        <div class="modal-box" style="max-width:1050px;" id="modal-detail-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================================
+       BAGIAN 1: KONFIGURASI GURU (MUDAH DIEDIT)
+       Guru dapat mengubah judul, URL video YouTube, foto galeri, serta seluruh
+       soal Pretest dan Tes Akhir (Posttest) di dalam objek CONFIG_MPI di bawah ini.
+       ============================================================================ */
+    const CONFIG_MPI = {
+      judulAplikasi: "SI BUMI DEMAM!",
+      subjudul: "Petualangan Efek Rumah Kaca - IPAS Kelas 4 SD",
+
+      /* Ganti URL embed YouTube (gunakan youtube-nocookie.com/embed/KODE_VIDEO)
+         Jika kosong atau offline, aplikasi otomatis menampilkan Animasi Cerita Offline! */
+      videoUrls: [
+        {
+          judul: "Video 1: Mengenal Efek Rumah Kaca",
+          durasi: "3 Menit",
+          embedUrl: "", // Contoh: "https://www.youtube-nocookie.com/embed/KODE_VIDEO_1"
+          catatan: "Guru dapat mengisi embedUrl pada CONFIG_MPI di bagian atas kode HTML."
+        },
+        {
+          judul: "Video 2: Cara Anak Hebat Menjaga Bumi",
+          durasi: "3 Menit",
+          embedUrl: "", // Contoh: "https://www.youtube-nocookie.com/embed/KODE_VIDEO_2"
+          catatan: "Saat offline atau URL belum diisi, gunakan Mode Animasi Cerita di bawah ini."
+        }
+      ],
+
+      /* Galeri Foto: Isi 'url' dengan path file foto (misal "foto/pabrik.jpg") atau URL gambar.
+         Jika kosong atau gagal dimuat, ilustrasi SVG ramah anak akan otomatis tampil. */
+      galeriFoto: [
+        {
+          id: "cerobong",
+          judul: "Cerobong Asap Pabrik",
+          url: "",
+          deskripsi: "Asap dari pabrik dan kendaraan melepaskan gas karbon dioksida ke udara sehingga selimut gas Bumi menebal."
+        },
+        {
+          id: "es",
+          judul: "Es di Kutub Mencair",
+          url: "",
+          deskripsi: "Saat suhu Bumi naik, es di kutub perlahan mencair. Beruang kutub membutuhkan hamparan es untuk tempat tinggal."
+        },
+        {
+          id: "banjir",
+          judul: "Banjir dan Kekeringan",
+          url: "",
+          deskripsi: "Bumi yang terlalu panas membuat cuaca berubah ekstrem: kadang hujan deras hingga banjir, kadang kemarau panjang."
+        },
+        {
+          id: "hutan",
+          judul: "Hutan Hijau Paru-paru Bumi",
+          url: "",
+          deskripsi: "Pohon-pohon hijau membantu menyerap karbon dioksida dan membuat udara terasa sejuk dan segar kembali."
+        }
+      ],
+
+      /* 5 SOAL PRETEST (3 pilihan A, B, C + alasan untuk SETIAP pilihan jawaban) */
+      pretestSoal: [
+        {
+          pertanyaan: "Apa yang membuat suhu Bumi tetap hangat dan nyaman untuk makhluk hidup?",
+          ikonSoal: "🌍",
+          pilihan: [
+            { huruf: "A", teks: "Selimut gas di atmosfer", ikon: "🌫️", alasan: "Benar! Selimut gas di atmosfer menahan sebagian panas matahari agar Bumi tidak membeku." },
+            { huruf: "B", teks: "Air hujan yang turun", ikon: "🌧️", alasan: "Kurang tepat. Air hujan menyirami tanah, bukan yang menahan panas matahari di atmosfer." },
+            { huruf: "C", teks: "Cahaya dari Bulan", ikon: "🌙", alasan: "Kurang tepat. Bulan hanya memantulkan cahaya matahari dan tidak membuat Bumi hangat." }
+          ],
+          jawabanBenar: 0
+        },
+        {
+          pertanyaan: "Manakah yang termasuk contoh gas rumah kaca?",
+          ikonSoal: "💨",
+          pilihan: [
+            { huruf: "A", teks: "Oksigen", ikon: "🫧", alasan: "Kurang tepat. Oksigen adalah gas untuk bernapas, bukan gas rumah kaca utama." },
+            { huruf: "B", teks: "Karbon dioksida", ikon: "🏭", alasan: "Benar! Karbon dioksida adalah gas rumah kaca yang menahan panas di atmosfer Bumi." },
+            { huruf: "C", teks: "Nitrogen", ikon: "🌬️", alasan: "Kurang tepat. Nitrogen gas terbanyak di udara, tetapi tidak menahan panas seperti gas rumah kaca." }
+          ],
+          jawabanBenar: 1
+        },
+        {
+          pertanyaan: "Kegiatan manakah yang menambah banyak gas rumah kaca di udara?",
+          ikonSoal: "🚗",
+          pilihan: [
+            { huruf: "A", teks: "Asap kendaraan dan pabrik", ikon: "🚚", alasan: "Benar! Pembakaran bahan bakar pada kendaraan dan pabrik menghasilkan banyak karbon dioksida." },
+            { huruf: "B", teks: "Angin laut yang bertiup", ikon: "🌊", alasan: "Kurang tepat. Angin laut adalah gerakan udara alami dan tidak menambah gas rumah kaca." },
+            { huruf: "C", teks: "Menyiram bunga di taman", ikon: "🌻", alasan: "Kurang tepat. Menyiram tanaman justru membantu tanaman tumbuh dan menyerap karbon dioksida." }
+          ],
+          jawabanBenar: 0
+        },
+        {
+          pertanyaan: "Apa akibatnya jika Bumi menjadi terlalu panas?",
+          ikonSoal: "🌡️",
+          pilihan: [
+            { huruf: "A", teks: "Malam hari menjadi lebih lama", ikon: "🌌", alasan: "Kurang tepat. Lama siang dan malam terjadi karena putaran Bumi, bukan suhu panas." },
+            { huruf: "B", teks: "Es di kutub cepat mencair", ikon: "🧊", alasan: "Benar! Suhu yang makin panas membuat es di daerah kutub mencair dan air laut naik." },
+            { huruf: "C", teks: "Air laut berubah menjadi tawar", ikon: "🧂", alasan: "Kurang tepat. Air laut tetap asin, namun volumenya bertambah karena es yang mencair." }
+          ],
+          jawabanBenar: 1
+        },
+        {
+          pertanyaan: "Cara sederhana yang bisa kita lakukan agar Bumi tetap sejuk adalah...",
+          ikonSoal: "🌱",
+          pilihan: [
+            { huruf: "A", teks: "Menyalakan lampu terus di siang hari", ikon: "💡", alasan: "Kurang tepat. Boros listrik membuat pembangkit listrik bekerja lebih keras dan melepas lebih banyak gas." },
+            { huruf: "B", teks: "Membakar sampah plastik", ikon: "🔥", alasan: "Kurang tepat. Membakar sampah menghasilkan asap dan gas rumah kaca ke udara." },
+            { huruf: "C", teks: "Menanam dan merawat pohon", ikon: "🌳", alasan: "Benar! Pohon menyerap karbon dioksida dan menghasilkan udara yang sejuk dan segar." }
+          ],
+          jawabanBenar: 2
+        }
+      ],
+
+      /* 10 SOAL TES AKHIR (POSTTEST):
+         tipe: 'mc' (4 pilihan), 'tf' (Benar/Salah), 'match' (Drag & Drop Pasangan) */
+      posttestSoal: [
+        {
+          id: 1, tipe: "mc",
+          pertanyaan: "Mengapa efek rumah kaca alami sangat penting bagi kehidupan di Bumi?",
+          ikonSoal: "☀️",
+          pilihan: [
+            "Menjaga suhu Bumi tetap hangat agar makhluk hidup bisa tinggal",
+            "Membuat seluruh lautan di Bumi mendidih",
+            "Menghilangkan semua awan di langit",
+            "Membuat malam hari menjadi sangat terang"
+          ],
+          jawabanBenar: 0,
+          pembahasan: "Efek rumah kaca alami menahan sebagian panas matahari sehingga suhu Bumi pas dan nyaman (~15°C), bukan membeku."
+        },
+        {
+          id: 2, tipe: "mc",
+          pertanyaan: "Mengapa mobil yang diparkir di bawah terik matahari terasa sangat panas di dalamnya?",
+          ikonSoal: "🚗",
+          pilihan: [
+            "Karena ban mobil mengeluarkan api",
+            "Karena panas matahari masuk lewat kaca, lalu terperangkap di dalam",
+            "Karena kursi mobil terbuat dari es",
+            "Karena udara di luar lebih dingin dari kutub"
+          ],
+          jawabanBenar: 1,
+          pembahasan: "Kaca mobil mirip gas rumah kaca: cahaya matahari mudah masuk, tetapi panasnya sulit keluar sehingga ruangan jadi hangat/panas."
+        },
+        {
+          id: 3, tipe: "mc",
+          pertanyaan: "Manakah pasangan gas rumah kaca yang tepat?",
+          ikonSoal: "🌫️",
+          pilihan: [
+            "Oksigen dan Helium",
+            "Karbon dioksida, Metana, dan Uap air",
+            "Nitrogen dan Argon",
+            "Debu dan Pasir"
+          ],
+          jawabanBenar: 1,
+          pembahasan: "Karbon dioksida, metana, dan uap air adalah gas-gas rumah kaca di atmosfer yang mampu menahan panas matahari."
+        },
+        {
+          id: 4, tipe: "mc",
+          pertanyaan: "Mengapa menebang pohon secara berlebihan memperparah efek rumah kaca?",
+          ikonSoal: "🌳",
+          pilihan: [
+            "Karena pohon menghasilkan asap hitam",
+            "Karena pohon yang menyerap karbon dioksida jadi berkurang",
+            "Karena pohon menghalangi bulan bersinar",
+            "Karena akar pohon memanaskan air laut"
+          ],
+          jawabanBenar: 1,
+          pembahasan: "Pohon menyerap gas karbon dioksida saat berfotosintesis. Jika pohon berkurang, gas karbon dioksida menumpuk di udara."
+        },
+        {
+          id: 5, tipe: "mc",
+          pertanyaan: "Hewan manakah yang paling terancam kehilangan tempat tinggal akibat es kutub mencair?",
+          ikonSoal: "🐾",
+          pilihan: [
+            "Unta di gurun pasir",
+            "Beruang kutub di daerah es",
+            "Komodo di pulau tropis",
+            "Gajah di hutan Sumatra"
+          ],
+          jawabanBenar: 1,
+          pembahasan: "Beruang kutub hidup dan berburu di atas hamparan es. Jika es mencair, wilayah hidupnya makin sempit."
+        },
+        {
+          id: 6, tipe: "mc",
+          pertanyaan: "Kebiasaan hemat listrik yang bisa kamu lakukan di rumah atau sekolah adalah...",
+          ikonSoal: "💡",
+          pilihan: [
+            "Membiarkan TV menyala saat tidur",
+            "Mematikan lampu dan kipas saat ruangan kosong",
+            "Membuka pintu kulkas lama-lama",
+            "Menyalakan semua lampu di siang terik"
+          ],
+          jawabanBenar: 1,
+          pembahasan: "Mematikan lampu saat tidak dipakai menghemat energi listrik sehingga pembangkit listrik tidak membakar bahan bakar berlebih."
+        },
+        {
+          id: 7, tipe: "tf",
+          pertanyaan: "Benar atau Salah: Semua efek rumah kaca selalu berbahaya bagi Bumi.",
+          ikonSoal: "🤔",
+          pilihan: [
+            { label: "BENAR", ikon: "👍" },
+            { label: "SALAH", ikon: "👎" }
+          ],
+          jawabanBenar: 1,
+          pembahasan: "SALAH. Efek rumah kaca alami itu baik dan dibutuhkan agar Bumi hangat. Yang berbahaya adalah jika gas rumah kacanya berlebihan."
+        },
+        {
+          id: 8, tipe: "tf",
+          pertanyaan: "Benar atau Salah: Berjalan kaki atau bersepeda ke tempat dekat membantu mengurangi gas rumah kaca.",
+          ikonSoal: "🚲",
+          pilihan: [
+            { label: "BENAR", ikon: "👍" },
+            { label: "SALAH", ikon: "👎" }
+          ],
+          jawabanBenar: 0,
+          pembahasan: "BENAR. Sepeda dan berjalan kaki tidak mengeluarkan asap knalpot sehingga udara tetap bersih!"
+        },
+        {
+          id: 9, tipe: "match",
+          pertanyaan: "Pasangkan PENYEBAB dengan DAMPAK yang tepat! (Seret atau sentuh pasangan)",
+          ikonSoal: "🧩",
+          pasangan: [
+            { id: "p1", kiri: "🚗 Banyak asap kendaraan", kanan: "Gas karbon dioksida naik" },
+            { id: "p2", kiri: "🧊 Suhu kutub memanas", kanan: "Permukaan air laut naik" },
+            { id: "p3", kiri: "🪓 Hutan ditebang habis", kanan: "Penyerap karbon berkurang" }
+          ],
+          pembahasan: "Asap kendaraan menambah CO2, suhu kutub yang panas mencairkan es sehingga laut naik, dan penebangan hutan mengurangi penyerap karbon."
+        },
+        {
+          id: 10, tipe: "match",
+          pertanyaan: "Pasangkan AKSI BAIK dengan MANFAATNYA bagi Bumi! (Seret atau sentuh pasangan)",
+          ikonSoal: "🌟",
+          pasangan: [
+            { id: "a1", kiri: "🌱 Menanam pohon", kanan: "Menyerap karbon dioksida" },
+            { id: "a2", kiri: "💡 Matikan lampu siang hari", kanan: "Menghemat energi listrik" },
+            { id: "a3", kiri: "♻️ Mendaur ulang sampah", kanan: "Mengurangi pembakaran sampah" }
+          ],
+          pembahasan: "Menanam pohon menyerap CO2, mematikan lampu menghemat listrik, dan mendaur ulang mencegah asap pembakaran sampah."
+        }
+      ]
+    };
+
+    /* ============================================================================
+       BAGIAN 2: MESIN SUARA (WEB AUDIO API) & SUARA BACA (WEB SPEECH API)
+       ============================================================================ */
+    const SoundFX = (() => {
+      let ctx = null;
+      function getCtx() {
+        if (!AppState.soundOn) return null;
+        if (!ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) ctx = new AC();
+        }
+        if (ctx && ctx.state === 'suspended') ctx.resume();
+        return ctx;
+      }
+      function tone(freq, dur, type = 'sine', vol = 0.14, delay = 0) {
+        const c = getCtx();
+        if (!c) return;
+        const now = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(vol, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(now);
+        osc.stop(now + dur + 0.02);
+      }
+      return {
+        click() { tone(620, 0.07, 'sine', 0.11); },
+        pop() { tone(520, 0.09, 'triangle', 0.13); tone(760, 0.09, 'triangle', 0.10, 0.05); },
+        correct() {
+          tone(523.25, 0.14, 'triangle', 0.15, 0);
+          tone(659.25, 0.14, 'triangle', 0.15, 0.09);
+          tone(783.99, 0.24, 'triangle', 0.16, 0.18);
+        },
+        wrong() {
+          tone(330, 0.16, 'sine', 0.12, 0);
+          tone(277, 0.22, 'sine', 0.11, 0.12);
+        },
+        tick() { tone(880, 0.08, 'sine', 0.12); },
+        win() {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((n, i) => tone(n, 0.22, 'triangle', 0.16, i * 0.11));
+          tone(1046.5, 0.45, 'sine', 0.15, 0.46);
+        }
+      };
+    })();
+
+    function speakText(text) {
+      if (!AppState.soundOn) return;
+      if (!('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'id-ID';
+        utter.rate = 0.96;
+        utter.pitch = 1.08;
+        window.speechSynthesis.speak(utter);
+      } catch (e) { /* Abaikan jika perangkat tidak mendukung TTS */ }
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    /* ============================================================================
+       BAGIAN 3: STATUS & URUTAN SLIDE APLIKASI
+       ============================================================================ */
+    const SLIDE_FLOW = [
+      { id: 'judul', section: 'judul', label: 'Beranda' },
+      { id: 'tujuan', section: 'tujuan', label: 'Tujuan Belajar' },
+      { id: 'pretest', section: 'pretest', label: 'Pretest (5 Soal)' },
+      { id: 'materi-1', section: 'materi', label: 'Materi 1: Bumi & Selimutnya' },
+      { id: 'materi-2', section: 'materi', label: 'Materi 2: Apa Itu Efek Rumah Kaca?' },
+      { id: 'materi-3', section: 'materi', label: 'Materi 3: Penyebab Gas Bertambah' },
+      { id: 'materi-4', section: 'materi', label: 'Materi 4: Dampaknya untuk Kita' },
+      { id: 'materi-5', section: 'materi', label: 'Materi 5: Ayo Selamatkan Bumi!' },
+      { id: 'simulasi', section: 'simulasi', label: 'Simulasi & Media Interaktif' },
+      { id: 'posttest', section: 'posttest', label: 'Tes Akhir (10 Soal)' },
+      { id: 'kesimpulan', section: 'kesimpulan', label: 'Kesimpulan Petualangan' },
+      { id: 'refleksi', section: 'refleksi', label: 'Refleksi & Sertifikat' }
+    ];
+
+    const PETA_SECTIONS = [
+      { section: 'judul', slideIndex: 0, icon: '🌍', title: '1. Judul', sub: 'Halaman Awal' },
+      { section: 'tujuan', slideIndex: 1, icon: '🎯', title: '2. Tujuan', sub: 'Target Belajar' },
+      { section: 'pretest', slideIndex: 2, icon: '📝', title: '3. Pretest', sub: '5 Soal Awal' },
+      { section: 'materi', slideIndex: 3, icon: '📖', title: '4. Materi', sub: '5 Cerita Bergambar' },
+      { section: 'simulasi', slideIndex: 8, icon: '🧪', title: '5. Simulasi', sub: 'Lab, Game & Video' },
+      { section: 'posttest', slideIndex: 9, icon: '🏆', title: '6. Tes Akhir', sub: '10 Soal & Piala' },
+      { section: 'kesimpulan', slideIndex: 10, icon: '🧩', title: '7. Kesimpulan', sub: 'Rangkuman Pintar' },
+      { section: 'refleksi', slideIndex: 11, icon: '🎖️', title: '8. Refleksi', sub: 'Janji & Sertifikat' }
+    ];
+
+    const AppState = {
+      slideIndex: 0,
+      studentName: '',
+      soundOn: true,
+      visitedSections: { judul: true },
+      tujuanRevealed: [false, false, false],
+
+      // Pretest
+      pretestIndex: 0,
+      pretestPicked: null,
+      pretestCorrectCount: 0,
+      pretestDone: false,
+      pretestScorePercent: null,
+
+      // Materi
+      materi2Mode: 'greenhouse', // 'greenhouse' | 'car'
+      materi3Active: 0,
+      materi4Active: 0,
+      materi5Done: {},
+
+      // Simulasi
+      simTab: 0, // 0..5
+      gasLevel: 45, // 0..100
+      boxLampOn: false,
+      boxTimer: 0,
+      boxTempOpen: 26,
+      boxTempClosed: 26,
+      habitIndex: 0,
+      habitCorrect: 0,
+      habitFeedback: null,
+      timelineStage: 1, // 0=Dulu, 1=Sekarang, 2=Nanti
+      timelineFutureGood: false,
+      videoSlot: 0,
+      offlineFilmStep: 0,
+
+      // Posttest
+      posttestIndex: 0,
+      posttestAnswers: {}, // id -> jawaban (index atau objek pasangan)
+      posttestPhase: 'quiz', // 'quiz' | 'countdown' | 'result'
+      posttestScorePercent: 0,
+      posttestShowReview: false,
+
+      // Kesimpulan
+      kesimpulanPlaced: [null, null, null, null],
+      kesimpulanSelectedWord: null,
+
+      // Refleksi
+      feeling: '',
+      pledges: ['Matikan lampu saat tidak dipakai'],
+      reflectionNote: ''
+    };
+  </script>
+
+  <script>
+    /* ============================================================================
+       BAGIAN 4: SKALA PANGGUNG 16:9, MASKOT BUMI 3D-SVG, & THREE.JS HERO
+       ============================================================================ */
+    let stageScale = 1;
+    function resizeStage() {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      stageScale = Math.min(vw / 1600, vh / 900);
+      const stage = document.getElementById('stage');
+      if (stage) {
+        stage.style.transform = `scale(${stageScale})`;
+      }
+    }
+    window.addEventListener('resize', resizeStage);
+    resizeStage();
+
+    function getStageCoords(clientX, clientY) {
+      const stage = document.getElementById('stage');
+      const rect = stage.getBoundingClientRect();
+      return {
+        x: (clientX - rect.left) / (rect.width / 1600),
+        y: (clientY - rect.top) / (rect.height / 900)
+      };
+    }
+
+    /* Maskot Bumi Ekspresif 3D-Shaded SVG */
+    function getEarthMascotSVG(mood = 'senang', size = 112) {
+      const isHot = mood === 'kepanasan';
+      const isCold = mood === 'dingin';
+      const isSad = mood === 'sedih';
+      const isProud = mood === 'bangga';
+      const isWave = mood === 'melambai';
+
+      const oceanGrad = isHot
+        ? `<radialGradient id="eg-${mood}-${size}" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#fda4af"/><stop offset="45%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0369a1"/></radialGradient>`
+        : isCold
+        ? `<radialGradient id="eg-${mood}-${size}" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#e0f2fe"/><stop offset="55%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#0284c7"/></radialGradient>`
+        : `<radialGradient id="eg-${mood}-${size}" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="55%" stop-color="#0ea5e9"/><stop offset="100%" stop-color="#0369a1"/></radialGradient>`;
+
+      let eyes = `
+        <ellipse cx="44" cy="54" rx="5.5" ry="7" fill="#0f172a"/>
+        <ellipse cx="76" cy="54" rx="5.5" ry="7" fill="#0f172a"/>
+        <circle cx="46" cy="51.5" r="2.2" fill="#ffffff"/>
+        <circle cx="78" cy="51.5" r="2.2" fill="#ffffff"/>`;
+      let mouth = `<path d="M48 70 Q60 82 72 70" stroke="#0f172a" stroke-width="4.2" stroke-linecap="round" fill="none"/>`;
+      let cheeks = `
+        <ellipse cx="34" cy="63" rx="6" ry="3.8" fill="#fb7185" opacity="0.65"/>
+        <ellipse cx="86" cy="63" rx="6" ry="3.8" fill="#fb7185" opacity="0.65"/>`;
+      let extras = '';
+
+      if (isHot) {
+        eyes = `
+          <path d="M37 47 L49 52" stroke="#0f172a" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M83 47 L71 52" stroke="#0f172a" stroke-width="3.4" stroke-linecap="round"/>
+          <circle cx="44" cy="56" r="5" fill="#0f172a"/>
+          <circle cx="76" cy="56" r="5" fill="#0f172a"/>
+          <circle cx="45.5" cy="54.5" r="1.8" fill="#fff"/>
+          <circle cx="77.5" cy="54.5" r="1.8" fill="#fff"/>`;
+        mouth = `<path d="M47 75 Q60 66 73 75" stroke="#0f172a" stroke-width="4" stroke-linecap="round" fill="#fda4af"/>`;
+        cheeks = `
+          <ellipse cx="33" cy="64" rx="7.5" ry="5" fill="#f43f5e" opacity="0.72"/>
+          <ellipse cx="87" cy="64" rx="7.5" ry="5" fill="#f43f5e" opacity="0.72"/>`;
+        extras = `
+          <g class="anim-sweat">
+            <path d="M92 26 C97 34 98 39 92 42 C86 39 87 34 92 26 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+          </g>
+          <g class="anim-sweat" style="animation-delay:0.65s">
+            <path d="M22 36 C26 42 27 46 22 49 C17 46 18 42 22 36 Z" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+          </g>`;
+      } else if (isSad) {
+        eyes = `
+          <path d="M36 51 Q43 46 50 51" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+          <path d="M70 51 Q77 46 84 51" stroke="#0f172a" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+          <circle cx="44" cy="57" r="4.8" fill="#0f172a"/>
+          <circle cx="76" cy="57" r="4.8" fill="#0f172a"/>`;
+        mouth = `<path d="M49 76 Q60 68 71 76" stroke="#0f172a" stroke-width="3.8" stroke-linecap="round" fill="none"/>`;
+      } else if (isCold) {
+        mouth = `<path d="M46 73 Q53 69 60 73 Q67 77 74 73" stroke="#0f172a" stroke-width="3.8" stroke-linecap="round" fill="none"/>`;
+        extras = `<path d="M24 80 Q60 95 96 80 L92 92 Q60 104 28 92 Z" fill="#ef4444" stroke="#b91c1c" stroke-width="2"/>`;
+      } else if (isProud) {
+        eyes = `
+          <path d="M38 55 Q44 47 50 55" stroke="#0f172a" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <path d="M70 55 Q76 47 82 55" stroke="#0f172a" stroke-width="4" stroke-linecap="round" fill="none"/>`;
+        mouth = `<path d="M45 68 Q60 85 75 68 Z" fill="#ffffff" stroke="#0f172a" stroke-width="3.5" stroke-linejoin="round"/>`;
+        extras = `<path d="M38 18 L47 8 L60 17 L73 8 L82 18 L79 26 L41 26 Z" fill="#facc15" stroke="#ca8a04" stroke-width="2.2"/>`;
+      } else if (isWave) {
+        mouth = `<path d="M45 68 Q60 84 75 68 Z" fill="#ffffff" stroke="#0f172a" stroke-width="3.4" stroke-linejoin="round"/>`;
+        extras = `<g style="transform-origin:100px 66px; animation: pulseSoft 1.2s ease-in-out infinite;">
+          <circle cx="106" cy="52" r="9" fill="#4ade80" stroke="#15803d" stroke-width="2"/>
+          <text x="99" y="57" font-size="14">👋</text>
+        </g>`;
+      }
+
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 120 120" aria-hidden="true">
+          <defs>${oceanGrad}</defs>
+          <circle cx="60" cy="62" r="48" fill="url(#eg-${mood}-${size})" stroke="#ffffff" stroke-width="3"/>
+          <!-- Benua hijau lucu -->
+          <path d="M26 42 C36 32 50 36 48 48 C46 58 34 62 28 74 C21 64 20 50 26 42 Z" fill="#4ade80" opacity="0.92"/>
+          <path d="M68 25 C84 26 95 38 92 52 C88 60 76 58 72 48 C68 40 60 32 68 25 Z" fill="#22c55e" opacity="0.9"/>
+          <path d="M64 78 C75 74 88 80 86 92 C78 100 62 103 55 95 C52 88 57 81 64 78 Z" fill="#4ade80" opacity="0.88"/>
+          <!-- Kilau 3D -->
+          <ellipse cx="42" cy="34" rx="18" ry="9" transform="rotate(-24 42 34)" fill="#ffffff" opacity="0.32"/>
+          ${cheeks}
+          ${eyes}
+          ${mouth}
+          ${extras}
+        </svg>`;
+    }
+
+    function setMascot(mood, text) {
+      const wrap = document.getElementById('mascot-svg-wrap');
+      const bubble = document.getElementById('mascot-bubble');
+      const dock = document.getElementById('mascot-dock');
+      if (!wrap || !bubble || !dock) return;
+      dock.classList.remove('hidden-dock');
+      wrap.innerHTML = getEarthMascotSVG(mood, 82);
+      bubble.textContent = text;
+      bubble.className = 'speech-bubble' + (mood === 'kepanasan' ? ' mood-hot' : mood === 'bangga' ? ' mood-proud' : '');
+    }
+
+    function hideMascot() {
+      const dock = document.getElementById('mascot-dock');
+      if (dock) dock.classList.add('hidden-dock');
+    }
+
+    /* Opsional Three.js 3D Earth untuk Halaman Judul (otomatis jatuh kembali ke SVG 3D jika offline) */
+    let threeCleanup = null;
+    async function initThreeHeroEarth(mountEl) {
+      if (!mountEl) return;
+      if (threeCleanup) { threeCleanup(); threeCleanup = null; }
+      try {
+        const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/+esm');
+        if (!document.body.contains(mountEl)) return;
+
+        // Deteksi Software WebGL agar tetap ringan di semua PID
+        const isSoftwareGl = (() => {
+          const gl = document.createElement('canvas').getContext('webgl2');
+          if (!gl) return true;
+          const ext = gl.getExtension('WEBGL_debug_renderer_info');
+          const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;
+          const gpu = String(gl.getParameter(param));
+          gl.getExtension('WEBGL_lose_context')?.loseContext();
+          return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+        })();
+
+        const width = 560, height = 520;
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
+        camera.position.set(0, 0.3, 5.2);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: !isSoftwareGl, alpha: true, powerPreference: 'high-performance' });
+        renderer.setSize(width, height);
+        renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
+        renderer.outputColorSpace = THREE.SRGBColorSpace;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.1;
+
+        // Tekstur prosedural Bumi ceria (tanpa file eksternal)
+        const texCanvas = document.createElement('canvas');
+        texCanvas.width = 512; texCanvas.height = 256;
+        const tctx = texCanvas.getContext('2d');
+        const grad = tctx.createLinearGradient(0, 0, 0, 256);
+        grad.addColorStop(0, '#7dd3fc');
+        grad.addColorStop(0.5, '#0ea5e9');
+        grad.addColorStop(1, '#0284c7');
+        tctx.fillStyle = grad;
+        tctx.fillRect(0, 0, 512, 256);
+        // Kutub es
+        tctx.fillStyle = '#f8fafc';
+        tctx.fillRect(0, 0, 512, 22);
+        tctx.fillRect(0, 234, 512, 22);
+        // Benua hijau bulat
+        tctx.fillStyle = '#4ade80';
+        const blobs = [
+          [90, 95, 48, 34], [140, 145, 36, 44], [260, 100, 58, 38],
+          [320, 150, 40, 32], [410, 95, 52, 42], [440, 170, 34, 24]
+        ];
+        blobs.forEach(([bx, by, rx, ry]) => {
+          tctx.beginPath();
+          tctx.ellipse(bx, by, rx, ry, 0.25, 0, Math.PI * 2);
+          tctx.fill();
+        });
+        const earthTex = new THREE.CanvasTexture(texCanvas);
+        earthTex.colorSpace = THREE.SRGBColorSpace;
+
+        const earthGroup = new THREE.Group();
+        const earthMesh = new THREE.Mesh(
+          new THREE.SphereGeometry(1.38, 36, 36),
+          new THREE.MeshStandardMaterial({ map: earthTex, roughness: 0.52, metalness: 0.05 })
+        );
+        earthGroup.add(earthMesh);
+
+        // Selimut atmosfer tipis berkilau
+        const atmoMesh = new THREE.Mesh(
+          new THREE.SphereGeometry(1.52, 32, 32),
+          new THREE.MeshPhysicalMaterial({
+            color: 0xbae6fd, transparent: true, opacity: 0.24, roughness: 0.15, depthWrite: false
+          })
+        );
+        earthGroup.add(atmoMesh);
+
+        // Wajah lucu 3D di depan Bumi
+        const faceGroup = new THREE.Group();
+        const eyeGeo = new THREE.SphereGeometry(0.11, 16, 16);
+        const eyeMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.2 });
+        const eyeL = new THREE.Mesh(eyeGeo, eyeMat); eyeL.position.set(-0.34, 0.16, 1.32);
+        const eyeR = new THREE.Mesh(eyeGeo, eyeMat); eyeR.position.set(0.34, 0.16, 1.32);
+        const cheekGeo = new THREE.SphereGeometry(0.12, 14, 14);
+        const cheekMat = new THREE.MeshStandardMaterial({ color: 0xfb7185, roughness: 0.7 });
+        const cheekL = new THREE.Mesh(cheekGeo, cheekMat); cheekL.scale.set(1.3, 0.8, 0.4); cheekL.position.set(-0.56, -0.06, 1.24);
+        const cheekR = new THREE.Mesh(cheekGeo, cheekMat); cheekR.scale.set(1.3, 0.8, 0.4); cheekR.position.set(0.56, -0.06, 1.24);
+        // Tetes keringat 3D
+        const sweatMat = new THREE.MeshStandardMaterial({ color: 0xe0f2fe, roughness: 0.1, metalness: 0.1 });
+        const sweat = new THREE.Mesh(new THREE.SphereGeometry(0.1, 12, 12), sweatMat);
+        sweat.scale.set(0.8, 1.35, 0.8);
+        sweat.position.set(0.86, 0.56, 1.05);
+        faceGroup.add(eyeL, eyeR, cheekL, cheekR, sweat);
+        earthGroup.add(faceGroup);
+
+        // Awan 3D mengorbit
+        const cloudGroup = new THREE.Group();
+        const cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8 });
+        [
+          [1.85, 0.55, 0.2], [-1.75, -0.35, 0.7], [0.2, 1.72, -0.4]
+        ].forEach(([cx, cy, cz]) => {
+          const puff = new THREE.Group();
+          const p1 = new THREE.Mesh(new THREE.SphereGeometry(0.24, 14, 14), cloudMat);
+          const p2 = new THREE.Mesh(new THREE.SphereGeometry(0.18, 14, 14), cloudMat); p2.position.set(0.22, -0.04, 0);
+          const p3 = new THREE.Mesh(new THREE.SphereGeometry(0.17, 14, 14), cloudMat); p3.position.set(-0.2, -0.05, 0);
+          puff.add(p1, p2, p3);
+          puff.position.set(cx, cy, cz);
+          cloudGroup.add(puff);
+        });
+        scene.add(cloudGroup);
+
+        // Matahari mini di sudut kanan atas
+        const sunMesh = new THREE.Mesh(
+          new THREE.SphereGeometry(0.45, 24, 24),
+          new THREE.MeshBasicMaterial({ color: 0xfacc15 })
+        );
+        sunMesh.position.set(2.15, 1.45, -1.2);
+        scene.add(sunMesh);
+
+        scene.add(earthGroup);
+
+        // Pencahayaan hangat + dingin
+        const hemi = new THREE.HemisphereLight(0xe0f2fe, 0x0369a1, 1.2);
+        const key = new THREE.DirectionalLight(0xfffbeb, 1.9);
+        key.position.set(4, 3, 5);
+        const rim = new THREE.DirectionalLight(0x38bdf8, 0.9);
+        rim.position.set(-4, -2, -3);
+        scene.add(hemi, key, rim);
+
+        mountEl.innerHTML = '';
+        mountEl.appendChild(renderer.domElement);
+
+        let frameId = 0;
+        let stopped = false;
+        let dragRotY = 0;
+        let dragging = false;
+        let lastX = 0;
+        renderer.domElement.style.cursor = 'grab';
+        renderer.domElement.addEventListener('pointerdown', (e) => { dragging = true; lastX = e.clientX; });
+        window.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          dragRotY += (e.clientX - lastX) * 0.01;
+          lastX = e.clientX;
+        });
+        window.addEventListener('pointerup', () => { dragging = false; });
+
+        const clock = new THREE.Clock();
+        function afterDraw(cb) {
+          const gl = renderer.getContext();
+          const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+          gl.flush();
+          const poll = () => {
+            if (stopped) return;
+            const st = sync && gl.getSyncParameter(sync, gl.SYNC_STATUS);
+            if (st === gl.UNSIGNALED) frameId = setTimeout(poll, 5);
+            else { gl.deleteSync(sync); frameId = setTimeout(cb, 80); }
+          };
+          frameId = setTimeout(poll, 5);
+        }
+
+        function tick() {
+          if (stopped) return;
+          const t = clock.getElapsedTime();
+          earthMesh.rotation.y = t * 0.35 + dragRotY;
+          earthGroup.position.y = Math.sin(t * 1.8) * 0.08;
+          sweat.position.y = 0.58 - ((t * 0.55) % 0.45);
+          cloudGroup.rotation.y = -t * 0.22;
+          sunMesh.scale.setScalar(1 + Math.sin(t * 2.5) * 0.05);
+          renderer.render(scene, camera);
+          if (isSoftwareGl) afterDraw(tick);
+          else frameId = requestAnimationFrame(tick);
+        }
+        tick();
+
+        threeCleanup = () => {
+          stopped = true;
+          cancelAnimationFrame(frameId);
+          clearTimeout(frameId);
+          renderer.dispose();
+        };
+      } catch (err) {
+        /* Mode offline atau tanpa WebGL: SVG 3D cadangan sudah tampil mulus */
+      }
+    }
+
+    /* ============================================================================
+       BAGIAN 5: KONTROL NAVIGASI, PETA MENU & PANDUAN GURU
+       ============================================================================ */
+    function goToSlide(idx) {
+      if (idx < 0 || idx >= SLIDE_FLOW.length) return;
+      if (threeCleanup) { threeCleanup(); threeCleanup = null; }
+      stopBoxSimulation();
+      stopSpeech();
+      AppState.slideIndex = idx;
+      const slideMeta = SLIDE_FLOW[idx];
+      AppState.visitedSections[slideMeta.section] = true;
+      SoundFX.click();
+      renderApp();
+    }
+
+    function nextSlide() {
+      if (AppState.slideIndex < SLIDE_FLOW.length - 1) {
+        goToSlide(AppState.slideIndex + 1);
+      }
+    }
+
+    function prevSlide() {
+      if (AppState.slideIndex > 0) {
+        goToSlide(AppState.slideIndex - 1);
+      }
+    }
+
+    function openPetaMenu() {
+      SoundFX.click();
+      const grid = document.getElementById('map-grid');
+      const curSec = SLIDE_FLOW[AppState.slideIndex].section;
+      grid.innerHTML = PETA_SECTIONS.map(item => {
+        const isCurrent = item.section === curSec;
+        const isVisited = !!AppState.visitedSections[item.section];
+        const cls = `map-card ${isCurrent ? 'active-section' : isVisited ? 'visited-section' : ''}`;
+        return `
+          <button type="button" class="${cls}" onclick="jumpSection(${item.slideIndex})">
+            <span class="map-star">${isVisited ? '⭐' : '⚪'}</span>
+            <div class="map-icon">${item.icon}</div>
+            <div class="map-title">${item.title}</div>
+            <div class="map-sub">${item.sub}</div>
+          </button>
+        `;
+      }).join('');
+      document.getElementById('modal-peta').classList.add('open');
+    }
+
+    function jumpSection(slideIndex) {
+      document.getElementById('modal-peta').classList.remove('open');
+      goToSlide(slideIndex);
+    }
+
+    function toggleSound() {
+      AppState.soundOn = !AppState.soundOn;
+      if (!AppState.soundOn) stopSpeech();
+      else SoundFX.pop();
+      updateBottomNav();
+    }
+
+    function updateBottomNav() {
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      const btnSound = document.getElementById('btn-sound');
+      btnPrev.disabled = AppState.slideIndex === 0;
+      btnNext.disabled = AppState.slideIndex === SLIDE_FLOW.length - 1;
+      btnSound.textContent = AppState.soundOn ? '🔊 Suara: Nyala' : '🔇 Suara: Mati';
+      btnSound.className = `btn-3d nav-btn ${AppState.soundOn ? 'btn-yellow' : 'btn-white'}`;
+    }
+
+    function updateTopBar() {
+      const cur = SLIDE_FLOW[AppState.slideIndex];
+      document.getElementById('top-section-title').textContent = `🌍 ${cur.label}`;
+      const pct = Math.round(((AppState.slideIndex + 1) / SLIDE_FLOW.length) * 100);
+      document.getElementById('top-progress-fill').style.width = `${pct}%`;
+      document.getElementById('top-progress-label').textContent = `${AppState.slideIndex + 1} / ${SLIDE_FLOW.length}`;
+      const tag = document.getElementById('top-student-tag');
+      tag.textContent = AppState.studentName.trim() ? `👤 ${AppState.studentName.trim()}` : 'Kelas 4 SD · IPAS';
+    }
+
+    /* Dukungan Keyboard Panah Kiri/Kanan */
+    document.addEventListener('keydown', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+      if (document.querySelector('.modal-overlay.open')) {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal-overlay').forEach(m => m.classList.remove('open'));
+        }
+        return;
+      }
+      if (e.key === 'ArrowRight') nextSlide();
+      else if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    document.getElementById('btn-home').addEventListener('click', () => goToSlide(0));
+    document.getElementById('btn-prev').addEventListener('click', prevSlide);
+    document.getElementById('btn-next').addEventListener('click', nextSlide);
+    document.getElementById('btn-map').addEventListener('click', openPetaMenu);
+    document.getElementById('btn-sound').addEventListener('click', toggleSound);
+    document.getElementById('btn-close-peta').addEventListener('click', () => {
+      SoundFX.click();
+      document.getElementById('modal-peta').classList.remove('open');
+    });
+    document.getElementById('btn-open-guide').addEventListener('click', () => {
+      SoundFX.click();
+      document.getElementById('modal-peta').classList.remove('open');
+      document.getElementById('modal-panduan').classList.add('open');
+    });
+    document.getElementById('btn-close-guide').addEventListener('click', () => {
+      SoundFX.click();
+      document.getElementById('modal-panduan').classList.remove('open');
+    });
+    document.getElementById('btn-download-offline').addEventListener('click', () => {
+      SoundFX.pop();
+      const link = document.createElement('a');
+      link.href = 'si-bumi-demam.html';
+      link.download = 'si-bumi-demam.html';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    });
+    document.getElementById('mascot-btn').addEventListener('click', () => {
+      SoundFX.pop();
+      const txt = document.getElementById('mascot-bubble').textContent;
+      speakText(txt);
+    });
+
+    /* ============================================================================
+       BAGIAN 6: RENDERER SLIDE 1 - 4 (JUDUL, TUJUAN, PRETEST, MATERI)
+       ============================================================================ */
+    function renderSlideJudul(container) {
+      document.getElementById('stage').className = '';
+      setMascot('kepanasan', 'Aduh, aku agak kepanasan nih! Yuk bantu aku cari tahu kenapa dan bagaimana menolongku!');
+
+      container.innerHTML = `
+        <div class="slide-anim" style="justify-content:center;">
+          <div class="grid-2" style="align-items:center; gap:36px; padding:10px 18px;">
+            <!-- Kiri: Panggung Bumi 3D + Matahari -->
+            <div style="position:relative; height:580px; display:flex; align-items:center; justify-content:center;">
+              <!-- Matahari tersenyum animasi -->
+              <div style="position:absolute; top:10px; right:26px; z-index:2;">
+                <svg width="150" height="150" viewBox="0 0 150 150">
+                  <g class="anim-spin-slow">
+                    ${Array.from({length: 12}).map((_, i) => `<line x1="75" y1="8" x2="75" y2="24" stroke="#facc15" stroke-width="8" stroke-linecap="round" transform="rotate(${i*30} 75 75)"/>`).join('')}
+                  </g>
+                  <circle cx="75" cy="75" r="44" fill="#fde047" stroke="#f59e0b" stroke-width="5"/>
+                  <circle cx="62" cy="68" r="5" fill="#78350f"/>
+                  <circle cx="88" cy="68" r="5" fill="#78350f"/>
+                  <path d="M62 84 Q75 94 88 84" stroke="#78350f" stroke-width="4" stroke-linecap="round" fill="none"/>
+                </svg>
+              </div>
+              <!-- Wadah Three.js 3D Earth (otomatis menampilkan SVG 3D jika offline) -->
+              <div id="three-hero-wrap" style="width:560px; height:520px; display:flex; align-items:center; justify-content:center;">
+                <div style="text-align:center;">
+                  ${getEarthMascotSVG('kepanasan', 370)}
+                </div>
+              </div>
+              <div style="position:absolute; bottom:18px; background:rgba(255,255,255,0.88); padding:8px 20px; border-radius:999px; font-size:20px; font-weight:800; color:#0369a1; border:2px solid #bae6fd;">
+                🌡️ Suhu Bumi Meningkat · Putar atau Sentuh Bumi!
+              </div>
+            </div>
+
+            <!-- Kanan: Kartu Judul & Input Nama -->
+            <div class="card-panel" style="padding:36px 40px; display:flex; flex-direction:column; gap:20px;">
+              <div style="font-size:24px; font-weight:800; color:#ea580c;">IPAS KELAS 4 SD · PETUALANGAN SAINS</div>
+              <h1 class="h-title" style="font-size:66px; color:#0c4a6e;">${CONFIG_MPI.judulAplikasi}</h1>
+              <p class="p-body" style="font-size:28px; color:#334155;">${CONFIG_MPI.subjudul}</p>
+
+              <div style="display:flex; flex-direction:column; gap:8px; margin-top:4px;">
+                <label for="input-student-name" style="font-size:22px; font-weight:800; color:#0369a1;">
+                  ✏️ Nama Siswa / Kelompok (boleh dikosongkan):
+                </label>
+                <input id="input-student-name" class="input-big" type="text" maxlength="32"
+                  placeholder="Contoh: Kelompok Matahari / Siti"
+                  value="${escapeHtml(AppState.studentName)}" />
+              </div>
+
+              <div style="display:flex; align-items:center; gap:16px; margin-top:8px;">
+                <button type="button" class="btn-3d btn-green btn-giant" style="flex:1;" id="btn-start-adventure">
+                  🚀 MULAI PETUALANGAN
+                </button>
+                <button type="button" class="btn-3d btn-orange" style="min-height:82px; font-size:24px;" id="btn-title-map">
+                  🗺️ Peta Menu
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const nameInput = document.getElementById('input-student-name');
+      nameInput.addEventListener('input', (e) => {
+        AppState.studentName = e.target.value;
+        updateTopBar();
+      });
+      document.getElementById('btn-start-adventure').addEventListener('click', () => goToSlide(1));
+      document.getElementById('btn-title-map').addEventListener('click', openPetaMenu);
+
+      initThreeHeroEarth(document.getElementById('three-hero-wrap'));
+    }
+
+    function renderSlideTujuan(container) {
+      document.getElementById('stage').className = '';
+      const allOpen = AppState.tujuanRevealed.every(Boolean);
+      setMascot('senang', allOpen
+        ? 'Keren! Semua tujuan sudah terbuka. Ayo uji pengetahuan awalmu!'
+        : 'Sentuh ketiga kartu misi di atas untuk membuka tujuan belajarmu hari ini!'
+      );
+
+      const goals = [
+        {
+          ikon: '🌫️🌍',
+          judul: '1. Mengerti Efek Rumah Kaca',
+          isi: 'Aku bisa menjelaskan apa itu efek rumah kaca dengan bahasa sederhana.'
+        },
+        {
+          ikon: '🏭🔥',
+          judul: '2. Penyebab & Dampak',
+          isi: 'Aku bisa menyebutkan penyebab gas rumah kaca bertambah dan dampaknya bagi Bumi.'
+        },
+        {
+          ikon: '🌱🚲',
+          judul: '3. Aksi Penjaga Bumi',
+          isi: 'Aku bisa menyebutkan cara-cara sederhana menjaga Bumi tetap sejuk.'
+        }
+      ];
+
+      container.innerHTML = `
+        <div class="slide-anim" style="justify-content:space-between; padding:6px 10px 26px 10px;">
+          <div style="text-align:center;">
+            <h2 class="h-slide" style="font-size:50px;">🎯 Tujuan Petualangan Kita</h2>
+            <p class="p-body" style="font-size:28px; color:#0369a1;">Setelah belajar nanti, aku bisa...</p>
+          </div>
+
+          <div class="grid-3" style="margin:12px 0; flex:1; align-items:stretch; max-height:410px;">
+            ${goals.map((g, idx) => {
+              const open = AppState.tujuanRevealed[idx];
+              if (!open) {
+                return `
+                  <button type="button" class="card-panel" onclick="revealGoal(${idx})"
+                    style="cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:16px; background:linear-gradient(180deg,#fef08a 0%,#fde047 100%); border:5px solid #ffffff; box-shadow:0 12px 0 #eab308;">
+                    <div style="font-size:74px;">🎁</div>
+                    <div style="font-family:var(--font-display); font-size:34px; color:#713f12;">Misi ${idx + 1}</div>
+                    <div style="font-size:24px; font-weight:800; color:#854d0e;">Sentuh untuk membuka! 👆</div>
+                  </button>`;
+              }
+              return `
+                <div class="card-panel anim-pop"
+                  style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:14px; border:5px solid #4ade80; background:#ffffff;">
+                  <div style="font-size:70px; line-height:1;">${g.ikon}</div>
+                  <div style="font-family:var(--font-display); font-size:32px; color:#15803d;">${g.judul}</div>
+                  <p class="p-body" style="font-size:25px;">${g.isi}</p>
+                </div>`;
+            }).join('')}
+          </div>
+
+          <div style="display:flex; justify-content:flex-end; align-items:center; gap:16px; padding-right:10px;">
+            ${!allOpen ? `<button type="button" class="btn-3d btn-white" onclick="revealAllGoals()">✨ Buka Semua Kartu</button>` : ''}
+            <button type="button" class="btn-3d btn-green btn-giant" onclick="goToSlide(2)">
+              📝 Ayo Cek Kemampuan Awalku!
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function revealGoal(idx) {
+      AppState.tujuanRevealed[idx] = true;
+      SoundFX.pop();
+      renderApp();
+    }
+    function revealAllGoals() {
+      AppState.tujuanRevealed = [true, true, true];
+      SoundFX.correct();
+      renderApp();
+    }
+
+    /* ============================================================================
+       SLIDE 3: PRETEST (5 SOAL PILIHAN GANDA + PEMBAHASAN TIAP PILIHAN)
+       ============================================================================ */
+    function renderSlidePretest(container) {
+      document.getElementById('stage').className = '';
+
+      if (AppState.pretestDone) {
+        const stars = AppState.pretestCorrectCount >= 4 ? 3 : AppState.pretestCorrectCount >= 2 ? 2 : 1;
+        setMascot('bangga', 'Hebat! Kamu sudah berani mencoba. Yuk kita pelajari rahasianya di materi!');
+        container.innerHTML = `
+          <div class="slide-anim" style="align-items:center; justify-content:center;">
+            <div class="card-panel anim-pop" style="max-width:860px; width:100%; text-align:center; padding:38px 44px; display:flex; flex-direction:column; align-items:center; gap:18px;">
+              <div style="font-size:74px; line-height:1;">${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}</div>
+              <h2 class="h-slide" style="font-size:48px; margin:0;">Kemampuan Awalmu: ${AppState.pretestCorrectCount} / ${CONFIG_MPI.pretestSoal.length} Benar!</h2>
+              <p class="p-body" style="font-size:27px; color:#334155;">
+                ${AppState.pretestCorrectCount >= 4
+                  ? 'Wah, pengetahuan awalmu sudah bagus sekali! Ayo perdalam lagi lewat cerita dan simulasi!'
+                  : 'Awal yang bagus! Petualangan kita baru dimulai—sebentar lagi kamu pasti jago semua!'}
+              </p>
+              <div style="display:flex; gap:18px; margin-top:12px;">
+                <button type="button" class="btn-3d btn-white" onclick="resetPretest()">🔄 Ulangi Pretest</button>
+                <button type="button" class="btn-3d btn-green btn-giant" onclick="goToSlide(3)">📖 Mulai Belajar Materi ➜</button>
+              </div>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const q = CONFIG_MPI.pretestSoal[AppState.pretestIndex];
+      const picked = AppState.pretestPicked;
+      const answered = picked !== null;
+      const isCorrect = answered && picked === q.jawabanBenar;
+
+      if (!answered) {
+        setMascot('senang', `Soal ${AppState.pretestIndex + 1} dari ${CONFIG_MPI.pretestSoal.length}. Sentuh kartu jawaban yang menurutmu paling tepat!`);
+      } else if (isCorrect) {
+        setMascot('bangga', 'Hore! Jawabanmu tepat sekali! Baca juga penjelasan tiap pilihan ya!');
+      } else {
+        setMascot('semangat', 'Ayo coba pahami lagi! Tidak apa-apa salah, kita belajar dari penjelasannya!');
+      }
+
+      container.innerHTML = `
+        <div class="slide-anim" style="gap:14px;">
+          <!-- Header Soal -->
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:16px;">
+            <div style="font-family:var(--font-display); font-size:32px; color:#0c4a6e;">
+              📝 Pretest · Soal ${AppState.pretestIndex + 1} dari ${CONFIG_MPI.pretestSoal.length}
+            </div>
+            <div style="display:flex; gap:10px;">
+              ${CONFIG_MPI.pretestSoal.map((_, i) => `
+                <div style="width:44px; height:16px; border-radius:999px; background:${i < AppState.pretestIndex ? '#22c55e' : i === AppState.pretestIndex ? '#f97316' : 'rgba(255,255,255,0.75)'}; border:2px solid #fff;"></div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Kotak Pertanyaan -->
+          <div class="card-panel" style="padding:18px 28px; display:flex; align-items:center; gap:20px;">
+            <div style="font-size:60px; line-height:1; flex-shrink:0;">${q.ikonSoal}</div>
+            <h2 style="font-family:var(--font-display); font-size:34px; line-height:1.25; margin:0; color:#0f172a;">
+              ${q.pertanyaan}
+            </h2>
+          </div>
+
+          <!-- 3 Kartu Pilihan Besar -->
+          <div class="grid-3" style="flex:1; align-items:stretch;">
+            ${q.pilihan.map((opt, idx) => {
+              let cls = 'quiz-option';
+              let badge = '';
+              if (answered) {
+                if (idx === q.jawabanBenar) {
+                  cls += ' is-correct';
+                  badge = '<div style="font-size:21px; font-weight:900; color:#15803d;">✅ JAWABAN BENAR</div>';
+                } else if (idx === picked) {
+                  cls += ' is-wrong';
+                  badge = '<div style="font-size:21px; font-weight:900; color:#be123c;">💡 PILIHANMU</div>';
+                } else {
+                  badge = '<div style="font-size:19px; font-weight:800; color:#64748b;">ℹ️ INFO PILIHAN</div>';
+                }
+              }
+              return `
+                <button type="button" class="${cls}" ${answered ? 'disabled' : ''} onclick="pickPretest(${idx})"
+                  style="justify-content:flex-start; padding:18px 20px; text-align:center;">
+                  <div style="display:flex; align-items:center; gap:10px; width:100%; justify-content:center;">
+                    <span style="display:inline-flex; align-items:center; justify-content:center; width:44px; height:44px; border-radius:14px; background:#0284c7; color:#fff; font-family:var(--font-display); font-size:24px;">${opt.huruf}</span>
+                    <span style="font-size:48px; line-height:1;">${opt.ikon}</span>
+                  </div>
+                  <div style="font-family:var(--font-display); font-size:27px; color:#0f172a; line-height:1.2;">${opt.teks}</div>
+                  ${answered ? `
+                    <div style="margin-top:auto; width:100%; background:rgba(255,255,255,0.85); border-radius:16px; padding:10px 12px; border:2px solid rgba(15,23,42,0.08);">
+                      ${badge}
+                      <div style="font-size:19px; font-weight:700; color:#1e293b; line-height:1.3; margin-top:4px;">${opt.alasan}</div>
+                    </div>
+                  ` : ''}
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- Bar Status Umpan Balik + Tombol Lanjut -->
+          <div style="display:flex; align-items:center; justify-content:flex-end; min-height:76px; padding-right:8px;">
+            ${answered ? `
+              <div style="display:flex; align-items:center; gap:18px;">
+                <div style="font-family:var(--font-display); font-size:28px; padding:12px 22px; border-radius:20px; background:${isCorrect ? '#dcfce7' : '#ffe4e6'}; color:${isCorrect ? '#15803d' : '#be123c'}; border:3px solid ${isCorrect ? '#4ade80' : '#fda4af'};">
+                  ${isCorrect ? '🎉 BENAR! +1 Bintang' : '💖 Hampir tepat! Ayo pahami penjelasannya!'}
+                </div>
+                <button type="button" class="btn-3d btn-green btn-giant" style="min-height:70px; font-size:27px;" onclick="nextPretestQuestion()">
+                  ${AppState.pretestIndex < CONFIG_MPI.pretestSoal.length - 1 ? 'Lanjut Soal Berikutnya ➜' : 'Lihat Skor Pretest ⭐'}
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function pickPretest(idx) {
+      if (AppState.pretestPicked !== null) return;
+      AppState.pretestPicked = idx;
+      const q = CONFIG_MPI.pretestSoal[AppState.pretestIndex];
+      if (idx === q.jawabanBenar) {
+        AppState.pretestCorrectCount++;
+        SoundFX.correct();
+      } else {
+        SoundFX.wrong();
+      }
+      renderApp();
+    }
+
+    function nextPretestQuestion() {
+      SoundFX.click();
+      if (AppState.pretestIndex < CONFIG_MPI.pretestSoal.length - 1) {
+        AppState.pretestIndex++;
+        AppState.pretestPicked = null;
+      } else {
+        AppState.pretestDone = true;
+        AppState.pretestScorePercent = Math.round((AppState.pretestCorrectCount / CONFIG_MPI.pretestSoal.length) * 100);
+      }
+      renderApp();
+    }
+
+    function resetPretest() {
+      SoundFX.click();
+      AppState.pretestIndex = 0;
+      AppState.pretestPicked = null;
+      AppState.pretestCorrectCount = 0;
+      AppState.pretestDone = false;
+      renderApp();
+    }
+
+    /* ============================================================================
+       SLIDE 4: MATERI POIN-POIN PENTING (4.1 - 4.5)
+       ============================================================================ */
+    function materiSubNavHtml(activeSub) {
+      const subs = [
+        { idx: 3, label: '4.1 Selimut Bumi' },
+        { idx: 4, label: '4.2 Efek Rumah Kaca' },
+        { idx: 5, label: '4.3 Penyebab' },
+        { idx: 6, label: '4.4 Dampak' },
+        { idx: 7, label: '4.5 Aksi Kita' }
+      ];
+      return `
+        <div style="display:flex; gap:10px; margin-bottom:10px; flex-shrink:0;">
+          ${subs.map(s => `
+            <button type="button" onclick="goToSlide(${s.idx})"
+              style="flex:1; min-height:50px; border-radius:16px; border:3px solid ${activeSub === s.idx ? '#fb923c' : '#bae6fd'}; background:${activeSub === s.idx ? '#ea580c' : 'rgba(255,255,255,0.88)'}; color:${activeSub === s.idx ? '#fff' : '#0369a1'}; font-family:var(--font-display); font-size:21px; font-weight:700; cursor:pointer;">
+              ${s.label}
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderSlideMateri1(container) {
+      document.getElementById('stage').className = '';
+      const narasi = 'Matahari menyinari Bumi setiap hari. Bumi diselimuti lapisan udara bernama atmosfer yang menjaga suhu tetap hangat dan nyaman.';
+      setMascot('senang', 'Atmosfer itu seperti selimut lembutku! Tanpanya, aku bisa kedinginan membeku!');
+
+      container.innerHTML = `
+        <div class="slide-anim">
+          ${materiSubNavHtml(3)}
+          <div class="grid-2" style="flex:1; align-items:center;">
+            <div class="card-panel" style="display:flex; flex-direction:column; gap:18px; justify-content:center; height:100%;">
+              <div style="display:flex; align-items:center; justify-content:space-between;">
+                <span style="font-size:22px; font-weight:900; color:#0284c7;">BAGIAN 4.1 · CERITA BERGAMBAR</span>
+                <button type="button" class="btn-3d btn-yellow" style="min-height:54px; font-size:21px; padding:8px 18px;" onclick="speakText('${narasi}')">🔊 Dengarkan</button>
+              </div>
+              <h2 class="h-slide" style="font-size:48px;">Bumi dan Selimutnya</h2>
+              <p class="p-body" style="font-size:29px;">☀️ Matahari menyinari Bumi setiap hari sehingga kita mendapat cahaya dan kehangatan.</p>
+              <p class="p-body" style="font-size:29px;">🧣 Di sekeliling Bumi ada lapisan udara bernama <strong>atmosfer</strong> yang bekerja seperti selimut hangat agar malam tidak membeku.</p>
+            </div>
+
+            <div class="card-panel" style="height:100%; display:flex; align-items:center; justify-content:center; background:linear-gradient(180deg,#0f172a 0%,#1e3a8a 100%); position:relative; overflow:hidden;">
+              <svg width="680" height="480" viewBox="0 0 680 480">
+                <!-- Bintang-bintang -->
+                ${[[70,55],[190,40],[490,45],[610,95],[580,410],[90,390],[320,42]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5" fill="#fef08a" opacity="0.8"/>`).join('')}
+                <!-- Matahari -->
+                <circle cx="115" cy="145" r="68" fill="#fde047"/>
+                <circle cx="115" cy="145" r="85" fill="#fde047" opacity="0.22"/>
+                <text x="58" y="246" fill="#fef08a" font-family="Fredoka,sans-serif" font-size="24" font-weight="700">Matahari</text>
+                <!-- Sinar Matahari masuk -->
+                <path d="M195 160 L330 220" stroke="#fde047" stroke-width="8" stroke-linecap="round" stroke-dasharray="14 10"/>
+                <polygon points="338,224 316,227 326,207" fill="#fde047"/>
+                <path d="M185 195 L315 265" stroke="#fde047" stroke-width="8" stroke-linecap="round" stroke-dasharray="14 10"/>
+                <!-- Selimut Atmosfer bercahaya -->
+                <circle cx="440" cy="255" r="158" fill="#38bdf8" opacity="0.22" stroke="#7dd3fc" stroke-width="5" stroke-dasharray="12 8"/>
+                <!-- Bumi -->
+                <circle cx="440" cy="255" r="120" fill="#0ea5e9" stroke="#bae6fd" stroke-width="4"/>
+                <path d="M365 215 C395 190 430 205 420 240 C410 270 375 280 355 260 Z" fill="#4ade80"/>
+                <path d="M460 175 C500 180 530 215 510 250 C490 275 455 255 450 220 Z" fill="#22c55e"/>
+                <path d="M430 295 C470 285 515 305 500 340 C475 365 425 360 415 330 Z" fill="#4ade80"/>
+                <circle cx="412" cy="242" r="7" fill="#0f172a"/>
+                <circle cx="468" cy="242" r="7" fill="#0f172a"/>
+                <path d="M422 268 Q440 286 458 268" stroke="#0f172a" stroke-width="5" stroke-linecap="round" fill="none"/>
+                <!-- Label -->
+                <rect x="330" y="54" width="230" height="42" rx="14" fill="#ffffff"/>
+                <text x="445" y="82" text-anchor="middle" fill="#0369a1" font-family="Fredoka,sans-serif" font-size="22" font-weight="700">Selimut Atmosfer 🧣</text>
+                <rect x="360" y="422" width="165" height="40" rx="14" fill="#dcfce7"/>
+                <text x="442" y="449" text-anchor="middle" fill="#15803d" font-family="Fredoka,sans-serif" font-size="22" font-weight="700">Suhu Pas ~15°C</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSlideMateri2(container) {
+      document.getElementById('stage').className = 'theme-warm';
+      const isGH = AppState.materi2Mode === 'greenhouse';
+      const narasi = 'Cahaya matahari masuk menembus kaca atau atmosfer, lalu berubah menjadi panas yang sebagian ditahan di dalam. Gas rumah kaca seperti karbon dioksida, metana, dan uap air itu baik secara alami, tetapi bermasalah jika terlalu banyak.';
+      setMascot('senang', 'Efek rumah kaca alami itu BAIK lho! Yang bikin aku demam adalah kalau gasnya terlalu menumpuk!');
+
+      container.innerHTML = `
+        <div class="slide-anim">
+          ${materiSubNavHtml(4)}
+          <div class="grid-2" style="flex:1; align-items:center;">
+            <div class="card-panel" style="display:flex; flex-direction:column; gap:14px; justify-content:center; height:100%;">
+              <div style="display:flex; align-items:center; justify-content:space-between;">
+                <span style="font-size:21px; font-weight:900; color:#ea580c;">BAGIAN 4.2 · ANALOGI MUDAH</span>
+                <button type="button" class="btn-3d btn-yellow" style="min-height:52px; font-size:20px; padding:8px 16px;" onclick="speakText('${narasi}')">🔊 Dengarkan</button>
+              </div>
+              <h2 class="h-slide" style="font-size:44px; margin:0;">Apa Itu Efek Rumah Kaca?</h2>
+              <p class="p-body" style="font-size:25px;">
+                ☀️ Panas matahari masuk ke dalam rumah kaca atau mobil yang terparkir, lalu sulit keluar sehingga terasa hangat.
+              </p>
+              <p class="p-body" style="font-size:25px;">
+                💨 Di Bumi, <strong>gas rumah kaca</strong> (karbon dioksida, metana, uap air) menahan sebagian panas agar makhluk hidup bisa bertahan.
+              </p>
+              <div style="background:#dcfce7; border:3px solid #4ade80; border-radius:20px; padding:12px 18px; font-size:23px; font-weight:800; color:#14532d;">
+                💡 Penting: Efek rumah kaca alami itu <strong>BAIK</strong>! Masalah muncul jika gasnya <strong>terlalu banyak</strong>.
+              </div>
+              <div style="display:flex; gap:12px; margin-top:2px;">
+                <button type="button" class="btn-3d btn-orange" style="min-height:58px; font-size:21px;" onclick="openSimFromMateri(0)">🧪 Coba Simulasi Selimut Bumi</button>
+              </div>
+            </div>
+
+            <div class="card-panel" style="height:100%; display:flex; flex-direction:column; gap:14px;">
+              <div style="display:flex; gap:12px;">
+                <button type="button" class="btn-3d ${isGH ? 'btn-green' : 'btn-white'}" style="flex:1; min-height:56px; font-size:22px;" onclick="setMateri2Mode('greenhouse')">🏠 Rumah Kaca Tanaman</button>
+                <button type="button" class="btn-3d ${!isGH ? 'btn-orange' : 'btn-white'}" style="flex:1; min-height:56px; font-size:22px;" onclick="setMateri2Mode('car')">🚗 Mobil Terjemur</button>
+              </div>
+              <div style="flex:1; background:linear-gradient(180deg,#bae6fd 0%,#e0f2fe 65%,#bbf7d0 65%,#86efac 100%); border-radius:22px; display:flex; align-items:center; justify-content:center; border:3px solid #e2e8f0;">
+                ${isGH ? `
+                  <svg width="620" height="380" viewBox="0 0 620 380">
+                    <circle cx="90" cy="70" r="44" fill="#fde047" stroke="#f59e0b" stroke-width="4"/>
+                    <path d="M140 90 L280 180" stroke="#facc15" stroke-width="8" stroke-linecap="round"/>
+                    <polygon points="288,185 266,185 276,166" fill="#facc15"/>
+                    <!-- Rumah Kaca -->
+                    <polygon points="180,175 330,90 480,175" fill="rgba(224,242,254,0.65)" stroke="#0284c7" stroke-width="6"/>
+                    <rect x="195" y="175" width="270" height="150" fill="rgba(224,242,254,0.55)" stroke="#0284c7" stroke-width="6"/>
+                    <!-- Tanaman di dalam -->
+                    <text x="230" y="305" font-size="60">🌱</text>
+                    <text x="315" y="305" font-size="62">🌷</text>
+                    <text x="395" y="305" font-size="60">🌿</text>
+                    <!-- Panas terperangkap memantul -->
+                    <path d="M320 260 Q355 210 315 160 Q285 200 320 240" stroke="#f97316" stroke-width="6" fill="none" stroke-linecap="round"/>
+                    <rect x="150" y="338" width="350" height="34" rx="12" fill="#ffffff"/>
+                    <text x="325" y="362" text-anchor="middle" fill="#c2410c" font-family="Fredoka,sans-serif" font-size="20" font-weight="700">Cahaya masuk ☀️ · Panas tertahan kaca 🔥</text>
+                  </svg>
+                ` : `
+                  <svg width="620" height="380" viewBox="0 0 620 380">
+                    <circle cx="95" cy="70" r="44" fill="#fde047" stroke="#f59e0b" stroke-width="4"/>
+                    <path d="M145 92 L290 165" stroke="#facc15" stroke-width="8" stroke-linecap="round"/>
+                    <!-- Mobil -->
+                    <path d="M165 245 L210 175 L410 175 L465 245 Z" fill="rgba(224,242,254,0.75)" stroke="#0284c7" stroke-width="6"/>
+                    <rect x="135" y="240" width="370" height="72" rx="22" fill="#ef4444" stroke="#b91c1c" stroke-width="5"/>
+                    <circle cx="215" cy="316" r="32" fill="#1e293b" stroke="#cbd5e1" stroke-width="6"/>
+                    <circle cx="425" cy="316" r="32" fill="#1e293b" stroke="#cbd5e1" stroke-width="6"/>
+                    <!-- Gelombang panas di dalam kaca mobil -->
+                    <path d="M275 232 Q295 198 275 186" stroke="#f97316" stroke-width="6" fill="none" stroke-linecap="round"/>
+                    <path d="M335 232 Q355 198 335 186" stroke="#f97316" stroke-width="6" fill="none" stroke-linecap="round"/>
+                    <text x="485" y="195" font-size="48">🥵</text>
+                    <rect x="130" y="346" width="390" height="30" rx="12" fill="#ffffff"/>
+                    <text x="325" y="368" text-anchor="middle" fill="#c2410c" font-family="Fredoka,sans-serif" font-size="20" font-weight="700">Kaca tertutup menahan panas matahari di dalam mobil</text>
+                  </svg>
+                `}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function setMateri2Mode(m) { AppState.materi2Mode = m; SoundFX.click(); renderApp(); }
+    function openSimFromMateri(tabIdx) { AppState.simTab = tabIdx; goToSlide(8); }
+
+    function renderSlideMateri3(container) {
+      document.getElementById('stage').className = 'theme-warm';
+      const causes = [
+        { ikon: '🚗', judul: 'Asap Kendaraan', desc: 'Motor, mobil, dan truk membakar bensin atau solar dan mengeluarkan asap karbon dioksida ke udara.' },
+        { ikon: '🏭', judul: 'Asap Pabrik', desc: 'Cerobong pabrik yang membakar batu bara atau minyak melepaskan banyak gas rumah kaca.' },
+        { ikon: '🔥', judul: 'Bakar Sampah & Hutan', desc: 'Membakar sampah plastik dan kebakaran hutan membuat asap tebal dan menambah karbon dioksida.' },
+        { ikon: '🪓', judul: 'Menebang Pohon', desc: 'Pohon adalah penyerap karbon dioksida. Jika hutan ditebang, gas makin menumpuk di udara.' },
+        { ikon: '💡', judul: 'Boros Listrik', desc: 'Listrik banyak dihasilkan dari pembangkit berbahan bakar batu bara. Boros listrik = lebih banyak asap!' }
+      ];
+      const cur = causes[AppState.materi3Active];
+      setMascot('kepanasan', 'Sentuh setiap kartu penyebab untuk melihat mengapa selimut gasku makin tebal!');
+
+      container.innerHTML = `
+        <div class="slide-anim">
+          ${materiSubNavHtml(5)}
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+            <div>
+              <h2 class="h-slide" style="font-size:44px; margin:0;">Penyebab Gas Rumah Kaca Bertambah</h2>
+              <p class="p-sub" style="font-size:23px;">Sentuh salah satu kartu di kiri untuk melihat penjelasannya!</p>
+            </div>
+            <button type="button" class="btn-3d btn-yellow" style="min-height:54px; font-size:21px;" onclick="speakText('${cur.judul}. ${cur.desc}')">🔊 Dengarkan</button>
+          </div>
+
+          <div class="grid-2" style="flex:1; grid-template-columns:1.15fr 0.85fr; align-items:stretch;">
+            <div style="display:grid; grid-template-columns:repeat(2, 1fr); gap:14px;">
+              ${causes.map((c, idx) => {
+                const act = idx === AppState.materi3Active;
+                return `
+                  <button type="button" onclick="pickMateri3(${idx})" class="quiz-option ${act ? 'selected-neutral' : ''}"
+                    style="${idx === 4 ? 'grid-column:span 2;' : ''} flex-direction:row; justify-content:flex-start; gap:16px; min-height:110px; padding:14px 20px; border-color:${act ? '#ea580c' : '#fed7aa'}; background:${act ? '#fff7ed' : '#ffffff'}; box-shadow:0 7px 0 ${act ? '#fb923c' : '#fed7aa'};">
+                    <span style="font-size:52px; line-height:1;">${c.ikon}</span>
+                    <span style="font-family:var(--font-display); font-size:27px; color:#0f172a; text-align:left;">${c.judul}</span>
+                  </button>`;
+              }).join('')}
+            </div>
+
+            <div class="card-panel anim-pop" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:18px; border:5px solid #fb923c; background:#fff7ed;">
+              <div style="font-size:116px; line-height:1; animation:pulseSoft 2s infinite;">${cur.ikon}</div>
+              <h3 style="font-family:var(--font-display); font-size:38px; color:#c2410c; margin:0;">${cur.judul}</h3>
+              <p class="p-body" style="font-size:27px; color:#1e293b;">${cur.desc}</p>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    function pickMateri3(i) { AppState.materi3Active = i; SoundFX.pop(); renderApp(); }
+
+    function renderSlideMateri4(container) {
+      document.getElementById('stage').className = 'theme-hot';
+      const impacts = [
+        { ikon: '🧊🐻‍❄️', judul: 'Es di Kutub Mencair', desc: 'Suhu hangat membuat es di kutub mencair lebih cepat sehingga rumah beruang kutub mengecil.' },
+        { ikon: '🌊', judul: 'Permukaan Laut Naik', desc: 'Air dari es yang mencair mengalir ke laut, membuat air laut naik dan mengancam daerah pantai.' },
+        { ikon: '☀️🏜️', judul: 'Cuaca Makin Panas', desc: 'Hari terasa lebih terik, sumber air bisa mengering, dan tanaman sulit tumbuh saat kemarau.' },
+        { ikon: '🌧️🌊', judul: 'Banjir Saat Hujan Lebat', desc: 'Udara panas menguapkan lebih banyak air sehingga hujan bisa turun sangat deras dan memicu banjir.' }
+      ];
+      const cur = impacts[AppState.materi4Active];
+      setMascot('sedih', 'Kasihan beruang kutub dan teman-teman! Tapi tenang, kita pasti bisa membantu memperbaikinya!');
+
+      container.innerHTML = `
+        <div class="slide-anim">
+          ${materiSubNavHtml(6)}
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+            <div>
+              <h2 class="h-slide" style="font-size:44px; margin:0; color:#881337;">Dampaknya untuk Kita &amp; Alam</h2>
+              <p class="p-sub" style="font-size:23px;">Sentuh setiap kotak dampak untuk melihat apa yang terjadi jika Bumi terlalu panas.</p>
+            </div>
+            <div style="display:flex; gap:10px;">
+              <button type="button" class="btn-3d btn-yellow" style="min-height:54px; font-size:20px;" onclick="speakText('${cur.judul}. ${cur.desc}')">🔊 Dengarkan</button>
+              <button type="button" class="btn-3d btn-orange" style="min-height:54px; font-size:20px;" onclick="openSimFromMateri(3)">⏳ Lihat Animasi Dunia Berubah</button>
+            </div>
+          </div>
+
+          <div class="grid-2" style="flex:1; align-items:stretch;">
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
+              ${impacts.map((imp, idx) => {
+                const act = idx === AppState.materi4Active;
+                return `
+                  <button type="button" onclick="pickMateri4(${idx})" class="quiz-option"
+                    style="border-color:${act ? '#e11d48' : '#fecdd3'}; background:${act ? '#fff1f2' : '#ffffff'}; box-shadow:0 7px 0 ${act ? '#fb7185' : '#fecdd3'};">
+                    <div style="font-size:58px; line-height:1;">${imp.ikon}</div>
+                    <div style="font-family:var(--font-display); font-size:26px; color:#881337;">${imp.judul}</div>
+                  </button>`;
+              }).join('')}
+            </div>
+
+            <div class="card-panel anim-pop" style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:16px; border:5px solid #fb7185;">
+              <div style="font-size:108px; line-height:1;">${cur.ikon}</div>
+              <h3 style="font-family:var(--font-display); font-size:36px; color:#be123c; margin:0;">${cur.judul}</h3>
+              <p class="p-body" style="font-size:27px;">${cur.desc}</p>
+              <div style="background:#dcfce7; border-radius:16px; padding:10px 18px; font-size:21px; font-weight:800; color:#15803d;">
+                💚 Kabar baiknya: Kita semua bisa ikut menolong Bumi mulai hari ini!
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    function pickMateri4(i) { AppState.materi4Active = i; SoundFX.pop(); renderApp(); }
+
+    function renderSlideMateri5(container) {
+      document.getElementById('stage').className = 'theme-green';
+      const actions = [
+        { ikon: '🌳', judul: 'Menanam Pohon', desc: 'Menanam dan merawat tanaman menyerap karbon dioksida.' },
+        { ikon: '💡', judul: 'Hemat Listrik', desc: 'Matikan lampu dan kipas saat keluar ruangan!' },
+        { ikon: '🚲', judul: 'Jalan Kaki / Sepeda', desc: 'Untuk jarak dekat, naik sepeda bebas asap dan bikin sehat!' },
+        { ikon: '🚯', judul: 'Jangan Bakar Sampah', desc: 'Buang sampah pada tempatnya agar tidak timbul asap.' },
+        { ikon: '♻️', judul: 'Mendaur Ulang', desc: 'Gunakan botol minum ulang & pilah sampah plastik/kertas.' },
+        { ikon: '📄', judul: 'Hemat Kertas', desc: 'Gunakan kedua sisi kertas agar tidak banyak pohon ditebang.' }
+      ];
+      setMascot('bangga', 'Ini dia jurus jitu anak hebat! Sentuh setiap kartu aksi untuk mengumpulkan bintang hijau!');
+
+      container.innerHTML = `
+        <div class="slide-anim">
+          ${materiSubNavHtml(7)}
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+            <div>
+              <h2 class="h-slide" style="font-size:44px; margin:0; color:#14532d;">Ayo Selamatkan Bumi!</h2>
+              <p class="p-sub" style="font-size:23px; color:#166534;">Kebiasaan kecil anak kelas 4 SD yang sangat menolong Bumi:</p>
+            </div>
+            <div style="display:flex; gap:12px;">
+              <button type="button" class="btn-3d btn-yellow" style="min-height:54px; font-size:20px;" onclick="speakText('Kita bisa menyelamatkan Bumi dengan menanam pohon, hemat listrik, jalan kaki atau bersepeda, tidak membakar sampah, mendaur ulang, dan hemat kertas.')">🔊 Dengarkan</button>
+              <button type="button" class="btn-3d btn-green" style="min-height:54px; font-size:20px;" onclick="openSimFromMateri(2)">🎮 Main Game Kebiasaan</button>
+            </div>
+          </div>
+
+          <div class="grid-3" style="flex:1; gap:18px; align-items:stretch;">
+            ${actions.map((a, i) => {
+              const checked = !!AppState.materi5Done[i];
+              return `
+                <button type="button" onclick="toggleMateri5(${i})" class="quiz-option ${checked ? 'is-correct' : ''}"
+                  style="padding:16px 18px; border-color:${checked ? '#16a34a' : '#86efac'};">
+                  <div style="font-size:58px; line-height:1;">${a.ikon}</div>
+                  <div style="font-family:var(--font-display); font-size:28px; color:#14532d;">${a.judul} ${checked ? '⭐' : ''}</div>
+                  <div style="font-size:21px; font-weight:700; color:#334155; line-height:1.3;">${a.desc}</div>
+                </button>`;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+    function toggleMateri5(i) {
+      AppState.materi5Done[i] = !AppState.materi5Done[i];
+      SoundFX.correct();
+      renderApp();
+    }
+  </script>
+
+  <script>
+    /* ============================================================================
+       BAGIAN 7: SLIDE 5 - SIMULASI & MEDIA PENUNJANG (6 TAB INTERAKTIF)
+       ============================================================================ */
+    let blanketAnimId = null;
+    let boxTimerId = null;
+
+    function stopBoxSimulation() {
+      if (blanketAnimId) { cancelAnimationFrame(blanketAnimId); blanketAnimId = null; }
+      if (boxTimerId) { clearInterval(boxTimerId); boxTimerId = null; }
+    }
+
+    const HABIT_ITEMS = [
+      { id: 'h1', teks: '🚲 Naik sepeda ke sekolah', jenis: 'sejuk', alasan: 'Sepeda tidak mengeluarkan asap knalpot!' },
+      { id: 'h2', teks: '🔥 Membakar sampah plastik', jenis: 'panas', alasan: 'Asap pembakaran menambah gas rumah kaca!' },
+      { id: 'h3', teks: '💡 Matikan lampu siang hari', jenis: 'sejuk', alasan: 'Hemat listrik mengurangi asap pembangkit!' },
+      { id: 'h4', teks: '🌳 Menanam pohon di halaman', jenis: 'sejuk', alasan: 'Pohon menyerap karbon dioksida di udara!' },
+      { id: 'h5', teks: '🚗 Menyalakan mesin mobil diam lama', jenis: 'panas', alasan: 'Knalpot terus mengeluarkan gas karbon dioksida!' },
+      { id: 'h6', teks: '🪓 Menebang pohon sembarangan', jenis: 'panas', alasan: 'Berkurangnya pohon membuat gas menumpuk!' },
+      { id: 'h7', teks: '♻️ Membawa botol minum ulang', jenis: 'sejuk', alasan: 'Mengurangi sampah plastik yang dibakar!' },
+      { id: 'h8', teks: '❄️ Menyalakan AC saat jendela terbuka', jenis: 'panas', alasan: 'AC bekerja sangat keras dan boros listrik!' }
+    ];
+
+    function renderSlideSimulasi(container) {
+      document.getElementById('stage').className = '';
+      stopBoxSimulation();
+
+      const tabs = [
+        { ikon: '🧣', nama: 'Selimut Bumi' },
+        { ikon: '🏠', nama: 'Rumah Kaca Mini' },
+        { ikon: '🎮', nama: 'Game Kebiasaan' },
+        { ikon: '⏳', nama: 'Dunia Berubah' },
+        { ikon: '🎬', nama: 'Video' },
+        { ikon: '🖼️', nama: 'Galeri Foto' }
+      ];
+
+      container.innerHTML = `
+        <div class="slide-anim">
+          <div class="sim-tabs">
+            ${tabs.map((t, i) => `
+              <button type="button" class="sim-tab-btn ${AppState.simTab === i ? 'active' : ''}" onclick="switchSimTab(${i})">
+                <span>${t.ikon}</span><span>${t.nama}</span>
+              </button>
+            `).join('')}
+          </div>
+          <div id="sim-body" style="flex:1; min-height:0; display:flex; flex-direction:column;"></div>
+        </div>
+      `;
+
+      const body = document.getElementById('sim-body');
+      if (AppState.simTab === 0) renderSimSelimut(body);
+      else if (AppState.simTab === 1) renderSimRumahKaca(body);
+      else if (AppState.simTab === 2) renderSimGameKebiasaan(body);
+      else if (AppState.simTab === 3) renderSimDuniaBerubah(body);
+      else if (AppState.simTab === 4) renderSimVideo(body);
+      else renderSimGaleri(body);
+    }
+
+    function switchSimTab(i) {
+      stopBoxSimulation();
+      AppState.simTab = i;
+      SoundFX.click();
+      renderApp();
+    }
+
+    /* --- 5A. SIMULASI SELIMUT BUMI (CANVAS INTERAKTIF) --- */
+    function renderSimSelimut(body) {
+      const g = AppState.gasLevel;
+      const tempC = Math.round(-18 + (g / 100) * 44); // -18°C s/d +26°C
+      let statusLabel = 'PAS & NYAMAN 🌱';
+      let statusColor = '#15803d';
+      let statusBg = '#dcfce7';
+      let mood = 'senang';
+      let msg = 'Selimut gasku pas! Suhu rata-rata Bumi nyaman (~15°C) untuk kita semua.';
+      if (g < 25) {
+        statusLabel = 'TERLALU DINGIN 🥶';
+        statusColor = '#0369a1';
+        statusBg = '#e0f2fe';
+        mood = 'dingin';
+        msg = 'Wah, gas rumah kacanya terlalu sedikit! Panas kabur semua, aku kedinginan!';
+      } else if (g > 68) {
+        statusLabel = 'TERLALU PANAS 🔥';
+        statusColor = '#be123c';
+        statusBg = '#ffe4e6';
+        mood = 'kepanasan';
+        msg = 'Aduh! Gas rumah kaca terlalu tebal, panasnya terperangkap dan aku jadi demam!';
+      }
+      setMascot(mood, msg);
+
+      body.innerHTML = `
+        <div class="grid-2" style="grid-template-columns:1.35fr 0.65fr; height:100%;">
+          <div class="card-panel" style="padding:14px; display:flex; flex-direction:column; position:relative; background:#0f172a; border-color:#bae6fd;">
+            <canvas id="canvas-blanket" width="940" height="540" style="width:100%; height:100%; border-radius:20px; display:block;"></canvas>
+            <div style="position:absolute; top:24px; left:26px; background:rgba(15,23,42,0.78); color:#fef08a; padding:8px 16px; border-radius:14px; font-size:20px; font-weight:800;">
+              ☀️ Sinar Matahari masuk · 🔥 Panas memantul
+            </div>
+          </div>
+
+          <div class="card-panel" style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+            <div>
+              <h3 style="font-family:var(--font-display); font-size:32px; margin:0 0 6px 0; color:#0c4a6e;">Atur Selimut Gas Bumi</h3>
+              <p class="p-sub" style="font-size:20px;">Geser pengatur di bawah untuk melihat pengaruh gas rumah kaca terhadap suhu Bumi!</p>
+            </div>
+
+            <div style="background:#f8fafc; border:3px solid #e2e8f0; border-radius:22px; padding:16px 20px;">
+              <div style="display:flex; justify-content:space-between; font-size:21px; font-weight:900; margin-bottom:10px;">
+                <span>Jumlah Gas Rumah Kaca:</span>
+                <span id="sim-gas-val" style="color:#0284c7; font-variant-numeric:tabular-nums;">${g}%</span>
+              </div>
+              <input type="range" min="0" max="100" value="${g}" class="big-slider" id="slider-gas" />
+              <div style="display:flex; justify-content:space-between; font-size:18px; font-weight:800; color:#475569; margin-top:8px;">
+                <button type="button" onclick="setGasPreset(15)" style="border:none;background:#e0f2fe;padding:6px 12px;border-radius:10px;font-weight:800;cursor:pointer;color:#0369a1;">Sedikit</button>
+                <button type="button" onclick="setGasPreset(48)" style="border:none;background:#dcfce7;padding:6px 12px;border-radius:10px;font-weight:800;cursor:pointer;color:#15803d;">Pas</button>
+                <button type="button" onclick="setGasPreset(90)" style="border:none;background:#ffe4e6;padding:6px 12px;border-radius:10px;font-weight:800;cursor:pointer;color:#be123c;">Banyak</button>
+              </div>
+            </div>
+
+            <!-- Termometer & Status -->
+            <div style="display:flex; align-items:center; gap:18px; background:${statusBg}; border:3px solid ${statusColor}; border-radius:22px; padding:14px 18px;" id="sim-status-box">
+              <div style="width:36px; height:120px; background:#e2e8f0; border-radius:999px; border:4px solid #ffffff; position:relative; overflow:hidden; flex-shrink:0;">
+                <div id="sim-thermo-fill" style="position:absolute; bottom:0; left:0; right:0; height:${Math.max(12, Math.min(100, (tempC + 20) * 2))}%; background:linear-gradient(180deg,#f43f5e,#f97316); transition:height 0.2s ease;"></div>
+              </div>
+              <div style="flex:1;">
+                <div id="sim-temp-text" style="font-family:var(--font-display); font-size:40px; color:${statusColor}; font-variant-numeric:tabular-nums;">${tempC}°C</div>
+                <div id="sim-status-label" style="font-family:var(--font-display); font-size:24px; color:${statusColor};">${statusLabel}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const slider = document.getElementById('slider-gas');
+      slider.addEventListener('input', (e) => {
+        AppState.gasLevel = Number(e.target.value);
+        updateSelimutReadout();
+      });
+
+      startSelimutCanvas();
+    }
+
+    function setGasPreset(val) {
+      AppState.gasLevel = val;
+      SoundFX.pop();
+      const s = document.getElementById('slider-gas');
+      if (s) s.value = val;
+      updateSelimutReadout();
+    }
+
+    function updateSelimutReadout() {
+      const g = AppState.gasLevel;
+      const tempC = Math.round(-18 + (g / 100) * 44);
+      let statusLabel = 'PAS & NYAMAN 🌱', statusColor = '#15803d', statusBg = '#dcfce7', mood = 'senang';
+      let msg = 'Selimut gasku pas! Suhu rata-rata Bumi nyaman (~15°C) untuk kita semua.';
+      if (g < 25) {
+        statusLabel = 'TERLALU DINGIN 🥶'; statusColor = '#0369a1'; statusBg = '#e0f2fe'; mood = 'dingin';
+        msg = 'Wah, gas rumah kacanya terlalu sedikit! Panas kabur semua, aku kedinginan!';
+      } else if (g > 68) {
+        statusLabel = 'TERLALU PANAS 🔥'; statusColor = '#be123c'; statusBg = '#ffe4e6'; mood = 'kepanasan';
+        msg = 'Aduh! Gas rumah kaca terlalu tebal, panasnya terperangkap dan aku jadi demam!';
+      }
+      const gv = document.getElementById('sim-gas-val');
+      const tt = document.getElementById('sim-temp-text');
+      const sl = document.getElementById('sim-status-label');
+      const sb = document.getElementById('sim-status-box');
+      const tf = document.getElementById('sim-thermo-fill');
+      if (gv) gv.textContent = `${g}%`;
+      if (tt) { tt.textContent = `${tempC}°C`; tt.style.color = statusColor; }
+      if (sl) { sl.textContent = statusLabel; sl.style.color = statusColor; }
+      if (sb) { sb.style.background = statusBg; sb.style.borderColor = statusColor; }
+      if (tf) tf.style.height = `${Math.max(12, Math.min(100, (tempC + 20) * 2))}%`;
+      setMascot(mood, msg);
+    }
+
+    function startSelimutCanvas() {
+      const canvas = document.getElementById('canvas-blanket');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const rays = Array.from({length: 12}).map((_, i) => ({
+        phase: i * 0.28,
+        yOffset: -90 + (i % 5) * 45
+      }));
+
+      function draw(ts) {
+        if (!document.getElementById('canvas-blanket')) return;
+        const t = ts * 0.001;
+        const g = AppState.gasLevel;
+        ctx.clearRect(0, 0, 940, 540);
+
+        // Langit luar angkasa dengan bintang halus
+        const bg = ctx.createLinearGradient(0, 0, 940, 540);
+        bg.addColorStop(0, '#0f172a');
+        bg.addColorStop(1, '#1e3a8a');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, 940, 540);
+
+        // Matahari di kiri
+        ctx.save();
+        ctx.fillStyle = 'rgba(250, 204, 21, 0.2)';
+        ctx.beginPath(); ctx.arc(110, 270, 96 + Math.sin(t * 2) * 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#fde047';
+        ctx.beginPath(); ctx.arc(110, 270, 68, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+
+        const ex = 640, ey = 270, er = 128;
+        const blanketThick = 14 + (g / 100) * 52;
+
+        // Selimut gas atmosfer di sekitar Bumi
+        ctx.save();
+        ctx.strokeStyle = g > 68 ? `rgba(251, 113, 133, ${0.35 + g / 180})` : `rgba(125, 211, 252, ${0.28 + g / 180})`;
+        ctx.lineWidth = blanketThick;
+        ctx.beginPath(); ctx.arc(ex, ey, er + blanketThick * 0.55, 0, Math.PI * 2); ctx.stroke();
+        ctx.restore();
+
+        // Bola Bumi
+        const earthCol = g > 68 ? '#fb7185' : g < 25 ? '#93c5fd' : '#0ea5e9';
+        ctx.fillStyle = earthCol;
+        ctx.beginPath(); ctx.arc(ex, ey, er, 0, Math.PI * 2); ctx.fill();
+
+        // Benua
+        ctx.fillStyle = g > 78 ? '#ca8a04' : '#4ade80';
+        ctx.beginPath(); ctx.ellipse(ex - 42, ey - 30, 38, 28, 0.3, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(ex + 38, ey + 25, 42, 30, -0.2, 0, Math.PI * 2); ctx.fill();
+
+        // Wajah Bumi di Canvas
+        ctx.fillStyle = '#0f172a';
+        ctx.beginPath(); ctx.arc(ex - 32, ey - 10, 7, 0, Math.PI * 2); ctx.arc(ex + 32, ey - 10, 7, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+        ctx.beginPath();
+        if (g > 68) ctx.arc(ex, ey + 34, 20, Math.PI * 1.15, Math.PI * 1.85);
+        else if (g < 25) { ctx.moveTo(ex - 20, ey + 24); ctx.lineTo(ex + 20, ey + 24); }
+        else ctx.arc(ex, ey + 15, 22, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.stroke();
+
+        // Partikel sinar datang (kuning) & pantulan panas (oranye-merah)
+        rays.forEach((r, idx) => {
+          const p = (t * 0.45 + r.phase) % 1;
+          // Sinar kuning dari matahari ke Bumi
+          const sx = 185 + p * (ex - er - 185);
+          const sy = 270 + r.yOffset * p;
+          ctx.fillStyle = '#fde047';
+          ctx.beginPath(); ctx.arc(sx, sy, 7, 0, Math.PI * 2); ctx.fill();
+
+          // Gelombang panas keluar dari permukaan Bumi
+          const trapChance = g / 100;
+          const isTrapped = (idx / rays.length) < trapChance;
+          const rp = (t * 0.42 + r.phase + 0.5) % 1;
+          const angle = -0.8 + (idx % 5) * 0.4;
+          const maxDist = isTrapped ? (er + blanketThick * 0.55) : (er + 190);
+          let dist;
+          if (isTrapped && rp > 0.5) {
+            // Memantul kembali ke Bumi!
+            dist = er + (1 - (rp - 0.5) * 2) * (maxDist - er);
+          } else {
+            dist = er + (isTrapped ? rp * 2 : rp) * (maxDist - er);
+          }
+          const hx = ex - Math.cos(angle) * dist;
+          const hy = ey + Math.sin(angle) * dist;
+          ctx.fillStyle = isTrapped ? '#fb7185' : '#fb923c';
+          ctx.beginPath(); ctx.arc(hx, hy, isTrapped ? 8 : 6, 0, Math.PI * 2); ctx.fill();
+        });
+
+        blanketAnimId = requestAnimationFrame(draw);
+      }
+      blanketAnimId = requestAnimationFrame(draw);
+    }
+
+    /* --- 5B. SIMULASI RUMAH KACA MINI --- */
+    function renderSimRumahKaca(body) {
+      setMascot('semangat', 'Tekan "Nyalakan Matahari" dan bandingkan suhu kotak terbuka dan kotak kaca!');
+      body.innerHTML = `
+        <div class="card-panel" style="height:100%; display:flex; flex-direction:column; justify-content:space-between; gap:16px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <div>
+              <h3 style="font-family:var(--font-display); font-size:34px; margin:0; color:#0c4a6e;">Percobaan Kotak Terbuka vs Kotak Kaca</h3>
+              <p class="p-sub" style="font-size:21px;">Amati termometer mana yang suhunya lebih cepat naik saat disinari lampu matahari!</p>
+            </div>
+            <div style="display:flex; gap:12px;">
+              <button type="button" class="btn-3d ${AppState.boxLampOn ? 'btn-orange' : 'btn-green'}" onclick="toggleBoxLamp()">
+                ${AppState.boxLampOn ? '⏸️ Jeda Lampu' : '☀️ Nyalakan Matahari'}
+              </button>
+              <button type="button" class="btn-3d btn-white" onclick="resetBoxLamp()">🔄 Ulangi</button>
+            </div>
+          </div>
+
+          <div class="grid-2" style="flex:1; align-items:stretch;">
+            <!-- Kotak A: Terbuka -->
+            <div style="background:#f0f9ff; border:4px solid #7dd3fc; border-radius:26px; padding:20px; display:flex; align-items:center; justify-content:space-around;">
+              <svg width="360" height="330" viewBox="0 0 360 330">
+                <circle cx="180" cy="46" r="34" fill="${AppState.boxLampOn ? '#fde047' : '#cbd5e1'}" stroke="${AppState.boxLampOn ? '#f59e0b' : '#94a3b8'}" stroke-width="4"/>
+                ${AppState.boxLampOn ? `<path d="M150 90 L135 160 M180 92 L180 160 M210 90 L225 160" stroke="#facc15" stroke-width="6" stroke-dasharray="10 8" stroke-linecap="round"/>` : ''}
+                <!-- Kotak tanpa atap kaca -->
+                <polyline points="85,175 85,295 275,295 275,175" fill="#dcfce7" stroke="#15803d" stroke-width="8" stroke-linejoin="round"/>
+                <text x="180" y="255" text-anchor="middle" font-size="52">🌱</text>
+                ${AppState.boxLampOn ? `<path d="M145 185 Q160 135 145 110 M215 185 Q230 135 215 110" stroke="#fb923c" stroke-width="5" fill="none" stroke-dasharray="6 6"/>` : ''}
+                <text x="180" y="324" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="22" font-weight="700" fill="#0369a1">Kotak A (Terbuka · Panas Mudah Keluar)</text>
+              </svg>
+              <div style="text-align:center;">
+                <div style="width:42px; height:180px; background:#e2e8f0; border-radius:999px; border:4px solid #fff; margin:0 auto 10px auto; position:relative; overflow:hidden;">
+                  <div id="box-fill-open" style="position:absolute; bottom:0; left:0; right:0; height:${Math.min(100, (AppState.boxTempOpen - 20) * 3.5)}%; background:#0ea5e9; transition:height 0.3s;"></div>
+                </div>
+                <div id="box-temp-open" style="font-family:var(--font-display); font-size:38px; color:#0369a1; font-variant-numeric:tabular-nums;">${AppState.boxTempOpen.toFixed(1)}°C</div>
+              </div>
+            </div>
+
+            <!-- Kotak B: Tertutup Kaca -->
+            <div style="background:#fff7ed; border:4px solid #fdba74; border-radius:26px; padding:20px; display:flex; align-items:center; justify-content:space-around;">
+              <svg width="360" height="330" viewBox="0 0 360 330">
+                <circle cx="180" cy="46" r="34" fill="${AppState.boxLampOn ? '#fde047' : '#cbd5e1'}" stroke="${AppState.boxLampOn ? '#f59e0b' : '#94a3b8'}" stroke-width="4"/>
+                ${AppState.boxLampOn ? `<path d="M150 90 L135 160 M180 92 L180 160 M210 90 L225 160" stroke="#facc15" stroke-width="6" stroke-dasharray="10 8" stroke-linecap="round"/>` : ''}
+                <!-- Kotak DENGAN atap kaca -->
+                <rect x="85" y="175" width="190" height="120" fill="rgba(254,215,170,0.45)" stroke="#c2410c" stroke-width="8"/>
+                <line x1="78" y1="175" x2="282" y2="175" stroke="#38bdf8" stroke-width="10" stroke-linecap="round"/>
+                <text x="180" y="255" text-anchor="middle" font-size="52">🌱</text>
+                ${AppState.boxLampOn ? `<path d="M140 245 Q175 190 140 190 M220 245 Q185 190 220 190" stroke="#e11d48" stroke-width="6" fill="none" stroke-linecap="round"/>` : ''}
+                <text x="180" y="324" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="22" font-weight="700" fill="#c2410c">Kotak B (Tertutup Kaca · Panas Tertahan)</text>
+              </svg>
+              <div style="text-align:center;">
+                <div style="width:42px; height:180px; background:#e2e8f0; border-radius:999px; border:4px solid #fff; margin:0 auto 10px auto; position:relative; overflow:hidden;">
+                  <div id="box-fill-closed" style="position:absolute; bottom:0; left:0; right:0; height:${Math.min(100, (AppState.boxTempClosed - 20) * 3.5)}%; background:linear-gradient(180deg,#e11d48,#f97316); transition:height 0.3s;"></div>
+                </div>
+                <div id="box-temp-closed" style="font-family:var(--font-display); font-size:38px; color:#c2410c; font-variant-numeric:tabular-nums;">${AppState.boxTempClosed.toFixed(1)}°C</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="text-align:center; font-size:22px; font-weight:800; color:#1e293b; background:#fef9c3; padding:10px 20px; border-radius:16px; border:2px solid #fde047;">
+            ⏱️ Waktu Penyinaran: <span id="box-timer-txt">${AppState.boxTimer}</span> detik —
+            ${AppState.boxTempClosed > AppState.boxTempOpen + 3
+              ? 'Lihat! Kotak B (tertutup kaca) jauh lebih cepat panas karena panas terperangkap!'
+              : 'Nyalakan lampu matahari untuk melihat perbedaan suhu kedua kotak!'}
+          </div>
+        </div>
+      `;
+
+      if (AppState.boxLampOn) startBoxTicker();
+    }
+
+    function toggleBoxLamp() {
+      AppState.boxLampOn = !AppState.boxLampOn;
+      SoundFX.click();
+      renderApp();
+    }
+    function resetBoxLamp() {
+      AppState.boxLampOn = false;
+      AppState.boxTimer = 0;
+      AppState.boxTempOpen = 26;
+      AppState.boxTempClosed = 26;
+      SoundFX.click();
+      renderApp();
+    }
+    function startBoxTicker() {
+      if (boxTimerId) clearInterval(boxTimerId);
+      boxTimerId = setInterval(() => {
+        if (!AppState.boxLampOn || AppState.slideIndex !== 8 || AppState.simTab !== 1) {
+          clearInterval(boxTimerId); return;
+        }
+        if (AppState.boxTimer >= 30) {
+          AppState.boxLampOn = false;
+          clearInterval(boxTimerId);
+          renderApp();
+          return;
+        }
+        AppState.boxTimer += 1;
+        AppState.boxTempOpen = Math.min(30.5, AppState.boxTempOpen + 0.14);
+        AppState.boxTempClosed = Math.min(44.0, AppState.boxTempClosed + 0.58);
+        const to = document.getElementById('box-temp-open');
+        const tc = document.getElementById('box-temp-closed');
+        const fo = document.getElementById('box-fill-open');
+        const fc = document.getElementById('box-fill-closed');
+        const tt = document.getElementById('box-timer-txt');
+        if (to) to.textContent = `${AppState.boxTempOpen.toFixed(1)}°C`;
+        if (tc) tc.textContent = `${AppState.boxTempClosed.toFixed(1)}°C`;
+        if (fo) fo.style.height = `${Math.min(100, (AppState.boxTempOpen - 20) * 3.5)}%`;
+        if (fc) fc.style.height = `${Math.min(100, (AppState.boxTempClosed - 20) * 3.5)}%`;
+        if (tt) tt.textContent = AppState.boxTimer;
+      }, 450);
+    }
+
+    /* --- 5C. GAME PILIH KEBIASAAN (DRAG & DROP SENTUHAN + TAP) --- */
+    function renderSimGameKebiasaan(body) {
+      const done = AppState.habitIndex >= HABIT_ITEMS.length;
+      if (done) {
+        setMascot('bangga', `Hebat! Kamu menyelesaikan semua kartu dengan ${AppState.habitCorrect} jawaban benar!`);
+        body.innerHTML = `
+          <div class="card-panel anim-pop" style="height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:18px;">
+            <div style="font-size:84px;">🎉🌿</div>
+            <h3 class="h-slide" style="font-size:44px; margin:0;">Permainan Selesai!</h3>
+            <p class="p-body" style="font-size:28px;">Skormu: <strong>${AppState.habitCorrect} dari ${HABIT_ITEMS.length}</strong> kebiasaan tepat!</p>
+            <button type="button" class="btn-3d btn-green btn-giant" onclick="resetHabitGame()">🔄 Mainkan Lagi</button>
+          </div>`;
+        return;
+      }
+
+      const item = HABIT_ITEMS[AppState.habitIndex];
+      setMascot('senang', 'Seret kartu di atas ke keranjang yang tepat, atau sentuh langsung keranjangnya!');
+
+      body.innerHTML = `
+        <div class="card-panel" style="height:100%; display:flex; flex-direction:column; justify-content:space-between; gap:16px; position:relative;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="font-family:var(--font-display); font-size:30px; color:#0c4a6e;">
+              🎮 Pilih Kebiasaan · Kartu ${AppState.habitIndex + 1} dari ${HABIT_ITEMS.length}
+            </div>
+            <div style="font-size:23px; font-weight:900; color:#15803d;">⭐ Benar: ${AppState.habitCorrect}</div>
+          </div>
+
+          <!-- Area Kartu yang Bisa Diseret -->
+          <div style="display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:140px;">
+            <div id="habit-drag-card" class="drag-chip"
+              style="background:#fef9c3; border:5px solid #eab308; border-radius:26px; padding:22px 38px; font-family:var(--font-display); font-size:34px; color:#422006; box-shadow:0 10px 0 #ca8a04; text-align:center;">
+              ${item.teks}
+            </div>
+            <div style="font-size:19px; font-weight:700; color:#64748b; margin-top:10px;">
+              👆 Seret kartu ini ke keranjang kiri/kanan, atau sentuh keranjangnya langsung!
+            </div>
+          </div>
+
+          ${AppState.habitFeedback ? `
+            <div class="anim-pop" style="text-align:center; padding:12px 20px; border-radius:18px; font-size:23px; font-weight:800; background:${AppState.habitFeedback.ok ? '#dcfce7' : '#ffe4e6'}; color:${AppState.habitFeedback.ok ? '#15803d' : '#be123c'}; border:3px solid ${AppState.habitFeedback.ok ? '#4ade80' : '#fda4af'};">
+              ${AppState.habitFeedback.ok ? '✅ Tepat! ' : '💡 Kurang tepat: '} ${AppState.habitFeedback.text}
+            </div>
+          ` : ''}
+
+          <!-- Dua Keranjang Drop Zone -->
+          <div class="grid-2" style="flex:1; max-height:240px;">
+            <button type="button" id="zone-panas" class="drop-zone" onclick="chooseHabit('panas')"
+              style="background:#fff1f2; border:5px dashed #fb7185; border-radius:28px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; cursor:pointer; padding:18px;">
+              <div style="font-size:64px; line-height:1;">🔥🏭</div>
+              <div style="font-family:var(--font-display); font-size:30px; color:#be123c;">Membuat Bumi Panas</div>
+            </button>
+
+            <button type="button" id="zone-sejuk" class="drop-zone" onclick="chooseHabit('sejuk')"
+              style="background:#f0fdf4; border:5px dashed #4ade80; border-radius:28px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; cursor:pointer; padding:18px;">
+              <div style="font-size:64px; line-height:1;">🌿🌍</div>
+              <div style="font-family:var(--font-display); font-size:30px; color:#15803d;">Menjaga Bumi Sejuk</div>
+            </button>
+          </div>
+        </div>
+      `;
+
+      bindHabitDrag();
+    }
+
+    function bindHabitDrag() {
+      const card = document.getElementById('habit-drag-card');
+      const zPanas = document.getElementById('zone-panas');
+      const zSejuk = document.getElementById('zone-sejuk');
+      if (!card || !zPanas || !zSejuk) return;
+
+      let startX = 0, startY = 0, dragging = false;
+      card.addEventListener('pointerdown', (e) => {
+        dragging = true;
+        card.setPointerCapture(e.pointerId);
+        const pt = getStageCoords(e.clientX, e.clientY);
+        startX = pt.x; startY = pt.y;
+        card.classList.add('is-dragging');
+      });
+      card.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const pt = getStageCoords(e.clientX, e.clientY);
+        card.style.transform = `translate(${pt.x - startX}px, ${pt.y - startY}px) scale(1.05)`;
+        const rP = zPanas.getBoundingClientRect();
+        const rS = zSejuk.getBoundingClientRect();
+        zPanas.classList.toggle('drop-hover', e.clientX >= rP.left && e.clientX <= rP.right && e.clientY >= rP.top && e.clientY <= rP.bottom);
+        zSejuk.classList.toggle('drop-hover', e.clientX >= rS.left && e.clientX <= rS.right && e.clientY >= rS.top && e.clientY <= rS.bottom);
+      });
+      card.addEventListener('pointerup', (e) => {
+        if (!dragging) return;
+        dragging = false;
+        card.classList.remove('is-dragging');
+        card.style.transform = '';
+        zPanas.classList.remove('drop-hover');
+        zSejuk.classList.remove('drop-hover');
+        const rP = zPanas.getBoundingClientRect();
+        const rS = zSejuk.getBoundingClientRect();
+        if (e.clientX >= rP.left && e.clientX <= rP.right && e.clientY >= rP.top && e.clientY <= rP.bottom) {
+          chooseHabit('panas');
+        } else if (e.clientX >= rS.left && e.clientX <= rS.right && e.clientY >= rS.top && e.clientY <= rS.bottom) {
+          chooseHabit('sejuk');
+        }
+      });
+    }
+
+    function chooseHabit(choice) {
+      const item = HABIT_ITEMS[AppState.habitIndex];
+      const ok = item.jenis === choice;
+      if (ok) {
+        AppState.habitCorrect++;
+        SoundFX.correct();
+      } else {
+        SoundFX.wrong();
+      }
+      AppState.habitFeedback = { ok, text: item.alasan };
+      AppState.habitIndex++;
+      renderApp();
+    }
+    function resetHabitGame() {
+      AppState.habitIndex = 0;
+      AppState.habitCorrect = 0;
+      AppState.habitFeedback = null;
+      SoundFX.click();
+      renderApp();
+    }
+
+    /* --- 5D. ANIMASI DUNIA BERUBAH (DULU - SEKARANG - NANTI) --- */
+    function renderSimDuniaBerubah(body) {
+      const s = AppState.timelineStage;
+      const goodFuture = s === 2 && AppState.timelineFutureGood;
+      const info = [
+        { judul: 'Dulu (Tahun 1950)', temp: '14°C', iceW: 240, seaY: 270, trees: 5, sky: '#7dd3fc', mood: 'senang',
+          ket: 'Es di kutub masih sangat luas, hutan lebat, dan udara terasa sejuk.' },
+        { judul: 'Sekarang', temp: '15.2°C', iceW: 165, seaY: 250, trees: 3, sky: '#bae6fd', mood: 'kepanasan',
+          ket: 'Kendaraan & pabrik bertambah banyak. Es mulai mencair dan cuaca terasa lebih hangat.' },
+        goodFuture
+          ? { judul: 'Nanti (Jika Kita Menjaga Bumi!)', temp: '14.8°C', iceW: 205, seaY: 258, trees: 6, sky: '#86efac', mood: 'bangga',
+              ket: 'Jika kita rajin menanam pohon & hemat energi, Bumi kembali sejuk dan makhluk hidup nyaman!' }
+          : { judul: 'Nanti (Jika Terus Terlalu Panas)', temp: '17.5°C', iceW: 88, seaY: 222, trees: 1, sky: '#fdba74', mood: 'sedih',
+              ket: 'Es di kutub makin menyusut, permukaan laut naik, dan beruang kutub kehilangan tempat tinggal.' }
+      ][s];
+
+      setMascot(info.mood, info.ket);
+
+      body.innerHTML = `
+        <div class="card-panel" style="height:100%; display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <div>
+              <h3 style="font-family:var(--font-display); font-size:34px; margin:0; color:#0c4a6e;">⏳ Dunia Berubah: ${info.judul}</h3>
+              <p class="p-sub" style="font-size:21px;">${info.ket}</p>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center;">
+              ${s === 2 ? `
+                <button type="button" class="btn-3d ${goodFuture ? 'btn-green' : 'btn-orange'}" onclick="toggleGoodFuture()">
+                  ${goodFuture ? '🌱 Mode Bumi Terjaga (Aktif)' : '✨ Lihat Jika Kita Menjaga Bumi'}
+                </button>
+              ` : ''}
+            </div>
+          </div>
+
+          <!-- Panggung Visual SVG Berubah -->
+          <div style="flex:1; border-radius:24px; overflow:hidden; border:4px solid #bae6fd; background:${info.sky}; transition:background 0.5s ease;">
+            <svg width="100%" height="100%" viewBox="0 0 1200 350" preserveAspectRatio="xMidYMid slice">
+              <!-- Matahari -->
+              <circle cx="1060" cy="70" r="${s === 2 && !goodFuture ? 58 : 42}" fill="#fde047" stroke="#f59e0b" stroke-width="5"/>
+              <!-- Laut (tinggi air berubah) -->
+              <rect x="0" y="${info.seaY}" width="1200" height="${360 - info.seaY}" fill="#0284c7" style="transition:all 0.5s ease;"/>
+              <path d="M0 ${info.seaY} Q150 ${info.seaY - 12} 300 ${info.seaY} T600 ${info.seaY} T900 ${info.seaY} T1200 ${info.seaY}" fill="none" stroke="#bae6fd" stroke-width="6"/>
+              <!-- Bongkahan Es Kutub -->
+              <polygon points="90,${info.seaY + 10} ${90 + info.iceW},${info.seaY + 10} ${75 + info.iceW},${info.seaY - 38} 115,${info.seaY - 44}" fill="#f8fafc" stroke="#cbd5e1" stroke-width="4" style="transition:all 0.5s ease;"/>
+              <text x="${95 + info.iceW * 0.45}" y="${info.seaY - 46}" text-anchor="middle" font-size="50">🐻‍❄️</text>
+
+              <!-- Daratan Kota & Pohon -->
+              <path d="M560 350 L560 215 Q700 185 1200 210 L1200 350 Z" fill="${s === 2 && !goodFuture ? '#fde68a' : '#86efac'}"/>
+              <!-- Gedung / Pabrik -->
+              <rect x="930" y="135" width="70" height="90" rx="6" fill="#94a3b8"/>
+              <rect x="1015" y="110" width="80" height="115" rx="6" fill="#64748b"/>
+              ${s >= 1 && !goodFuture ? `<text x="955" y="120" font-size="38">💨</text><text x="1040" y="95" font-size="42">💨</text>` : ''}
+              <!-- Pohon -->
+              ${Array.from({length: info.trees}).map((_, ti) => `<text x="${620 + ti * 52}" y="220" font-size="58">🌳</text>`).join('')}
+
+              <!-- Penanda Suhu & Air Laut -->
+              <rect x="28" y="24" width="290" height="58" rx="16" fill="rgba(255,255,255,0.92)"/>
+              <text x="48" y="61" font-family="Fredoka,sans-serif" font-size="25" font-weight="700" fill="#0f172a">🌡️ Suhu Rata-rata: ${info.temp}</text>
+            </svg>
+          </div>
+
+          <!-- Penggeser Timeline -->
+          <div style="display:flex; align-items:center; gap:20px; background:#f8fafc; padding:12px 24px; border-radius:20px; border:3px solid #e2e8f0;">
+            <button type="button" class="btn-3d ${s === 0 ? 'btn-green' : 'btn-white'}" style="min-height:56px;" onclick="setTimeline(0)">🕰️ Dulu</button>
+            <input type="range" min="0" max="2" step="1" value="${s}" class="big-slider" style="flex:1;" oninput="setTimeline(Number(this.value))" />
+            <button type="button" class="btn-3d ${s === 1 ? 'btn-orange' : 'btn-white'}" style="min-height:56px;" onclick="setTimeline(1)">📍 Sekarang</button>
+            <button type="button" class="btn-3d ${s === 2 ? 'btn-coral' : 'btn-white'}" style="min-height:56px;" onclick="setTimeline(2)">🔮 Nanti</button>
+          </div>
+        </div>
+      `;
+    }
+    function setTimeline(v) { AppState.timelineStage = v; SoundFX.click(); renderApp(); }
+    function toggleGoodFuture() { AppState.timelineFutureGood = !AppState.timelineFutureGood; SoundFX.pop(); renderApp(); }
+
+    /* --- 5E. SLOT VIDEO PEMBELAJARAN (ONLINE YOUTUBE + ANIMASI OFFLINE CADANGAN) --- */
+    function renderSimVideo(body) {
+      const v = CONFIG_MPI.videoUrls[AppState.videoSlot];
+      const hasUrl = v && v.embedUrl && v.embedUrl.trim().length > 0 && navigator.onLine;
+      const steps = [
+        { judul: 'Adegan 1: Sinar Matahari Datang', ikon: '☀️ 🌍', teks: 'Sinar matahari menembus selimut gas Bumi dan menghangatkan daratan serta lautan.' },
+        { judul: 'Adegan 2: Sebagian Panas Ditahan', ikon: '🧣 🌡️', teks: 'Gas rumah kaca alami menahan sebagian panas agar Bumi tidak membeku di malam hari.' },
+        { judul: 'Adegan 3: Terlalu Banyak Asap', ikon: '🏭 🚗 🔥', teks: 'Jika asap kendaraan, pabrik, dan pembakaran menumpuk, panas yang terperangkap jadi berlebihan!' },
+        { judul: 'Adegan 4: Aksi Anak Penjaga Bumi', ikon: '🌱 💡 🚲', teks: 'Dengan menanam pohon, hemat listrik, dan bersepeda, Bumi kembali sehat dan ceria!' }
+      ];
+      const curStep = steps[AppState.offlineFilmStep];
+      setMascot('senang', hasUrl ? 'Ayo tonton video pembelajarannya dengan tertib!' : 'Mode Animasi Cerita siap diputar meskipun tanpa internet!');
+
+      body.innerHTML = `
+        <div class="card-panel" style="height:100%; display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="display:flex; gap:12px;">
+              ${CONFIG_MPI.videoUrls.map((vid, idx) => `
+                <button type="button" class="btn-3d ${AppState.videoSlot === idx ? 'btn-orange' : 'btn-white'}" style="min-height:56px; font-size:21px;" onclick="pickVideoSlot(${idx})">
+                  🎬 ${vid.judul}
+                </button>
+              `).join('')}
+            </div>
+            <button type="button" class="btn-3d btn-yellow" style="min-height:56px; font-size:20px;" onclick="speakText('${curStep.judul}. ${curStep.teks}')">🔊 Dengarkan Narasi</button>
+          </div>
+
+          ${hasUrl ? `
+            <div style="flex:1; border-radius:22px; overflow:hidden; background:#0f172a; border:4px solid #bae6fd;">
+              <iframe width="100%" height="100%" src="${escapeHtml(v.embedUrl)}" title="${escapeHtml(v.judul)}"
+                frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+          ` : `
+            <div style="flex:1; border-radius:24px; background:linear-gradient(135deg,#e0f2fe 0%,#fef9c3 100%); border:4px solid #7dd3fc; padding:24px 36px; display:flex; flex-direction:column; align-items:center; justify-content:space-between; text-align:center;">
+              <div style="font-size:19px; font-weight:800; color:#0369a1;">
+                📺 Mode Film Animasi Offline (${v.catatan})
+              </div>
+              <div class="anim-pop" style="display:flex; flex-direction:column; align-items:center; gap:12px;">
+                <div style="font-size:100px; line-height:1;">${curStep.ikon}</div>
+                <h3 style="font-family:var(--font-display); font-size:38px; color:#0c4a6e; margin:0;">${curStep.judul}</h3>
+                <p class="p-body" style="font-size:27px; max-width:900px;">${curStep.teks}</p>
+              </div>
+              <div style="display:flex; gap:16px; align-items:center;">
+                <button type="button" class="btn-3d btn-white" ${AppState.offlineFilmStep === 0 ? 'disabled' : ''} onclick="stepOfflineFilm(-1)">◀ Adegan Sebelumnya</button>
+                <span style="font-family:var(--font-display); font-size:24px; color:#0c4a6e;">${AppState.offlineFilmStep + 1} / ${steps.length}</span>
+                <button type="button" class="btn-3d btn-green" ${AppState.offlineFilmStep === steps.length - 1 ? 'disabled' : ''} onclick="stepOfflineFilm(1)">Adegan Berikutnya ▶</button>
+              </div>
+            </div>
+          `}
+        </div>
+      `;
+    }
+    function pickVideoSlot(idx) { AppState.videoSlot = idx; SoundFX.click(); renderApp(); }
+    function stepOfflineFilm(d) {
+      AppState.offlineFilmStep = Math.max(0, Math.min(3, AppState.offlineFilmStep + d));
+      SoundFX.pop(); renderApp();
+    }
+
+    /* --- 5F. GALERI FOTO (DENGAN ILUSTRASI SVG BAWAAN JIKA BELUM ADA FOTO) --- */
+    function getGalleryFallbackSVG(id) {
+      if (id === 'cerobong') {
+        return `<svg viewBox="0 0 320 200" width="100%" height="100%"><rect width="320" height="200" fill="#fed7aa"/><rect x="40" y="120" width="240" height="80" fill="#64748b"/><rect x="75" y="60" width="32" height="65" fill="#475569"/><rect x="145" y="48" width="36" height="75" fill="#334155"/><circle cx="95" cy="40" r="18" fill="#cbd5e1"/><circle cx="115" cy="25" r="22" fill="#94a3b8"/><circle cx="165" cy="30" r="22" fill="#94a3b8"/><circle cx="195" cy="20" r="24" fill="#cbd5e1"/></svg>`;
+      }
+      if (id === 'es') {
+        return `<svg viewBox="0 0 320 200" width="100%" height="100%"><rect width="320" height="200" fill="#bae6fd"/><rect y="130" width="320" height="70" fill="#0284c7"/><polygon points="45,145 190,145 165,98 75,95" fill="#ffffff" stroke="#cbd5e1" stroke-width="3"/><text x="118" y="92" text-anchor="middle" font-size="48">🐻‍❄️</text><circle cx="265" cy="42" r="24" fill="#fde047"/></svg>`;
+      }
+      if (id === 'banjir') {
+        return `<svg viewBox="0 0 320 200" width="100%" height="100%"><rect width="320" height="200" fill="#cbd5e1"/><rect y="135" width="320" height="65" fill="#0369a1"/><rect x="85" y="95" width="110" height="60" fill="#fef08a"/><polygon points="75,98 140,56 205,98" fill="#ea580c"/><path d="M0 140 Q40 130 80 140 T160 140 T240 140 T320 140" stroke="#7dd3fc" stroke-width="5" fill="none"/></svg>`;
+      }
+      return `<svg viewBox="0 0 320 200" width="100%" height="100%"><rect width="320" height="200" fill="#bae6fd"/><rect y="140" width="320" height="60" fill="#22c55e"/><text x="45" y="148" font-size="68">🌳</text><text x="120" y="152" font-size="74">🌲</text><text x="200" y="148" font-size="68">🌳</text><circle cx="265" cy="42" r="24" fill="#fde047"/></svg>`;
+    }
+
+    function renderSimGaleri(body) {
+      setMascot('senang', 'Sentuh foto atau gambar mana saja untuk melihat penjelasan besar!');
+      body.innerHTML = `
+        <div class="card-panel" style="height:100%; display:flex; flex-direction:column; gap:14px;">
+          <div>
+            <h3 style="font-family:var(--font-display); font-size:34px; margin:0; color:#0c4a6e;">🖼️ Galeri Gambar Bumi Kita</h3>
+            <p class="p-sub" style="font-size:21px;">Sentuh salah satu gambar untuk memperbesar dan membaca ceritanya!</p>
+          </div>
+          <div class="grid-4" style="flex:1; align-items:stretch;">
+            ${CONFIG_MPI.galeriFoto.map((foto, idx) => `
+              <button type="button" onclick="openPhotoModal(${idx})" class="quiz-option" style="padding:14px; justify-content:space-between; align-items:stretch; text-align:left;">
+                <div style="height:220px; border-radius:18px; overflow:hidden; border:3px solid #e2e8f0; background:#f8fafc;">
+                  ${foto.url && foto.url.trim()
+                    ? `<img src="${escapeHtml(foto.url)}" alt="${escapeHtml(foto.judul)}" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div style="display:none; width:100%; height:100%;">${getGalleryFallbackSVG(foto.id)}</div>`
+                    : getGalleryFallbackSVG(foto.id)}
+                </div>
+                <div style="font-family:var(--font-display); font-size:25px; color:#0c4a6e; text-align:center;">${foto.judul}</div>
+                <div style="font-size:18px; font-weight:700; color:#475569; text-align:center;">🔍 Sentuh untuk Perbesar</div>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function openPhotoModal(idx) {
+      SoundFX.pop();
+      const foto = CONFIG_MPI.galeriFoto[idx];
+      const box = document.getElementById('modal-detail-body');
+      box.innerHTML = `
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <h3 class="h-slide" style="font-size:38px; margin:0;">🖼️ ${foto.judul}</h3>
+          <button type="button" class="btn-3d btn-coral" onclick="closeDetailModal()">✖ Tutup</button>
+        </div>
+        <div style="height:380px; border-radius:24px; overflow:hidden; border:4px solid #bae6fd;">
+          ${foto.url && foto.url.trim()
+            ? `<img src="${escapeHtml(foto.url)}" alt="${escapeHtml(foto.judul)}" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><div style="display:none; width:100%; height:100%;">${getGalleryFallbackSVG(foto.id)}</div>`
+            : getGalleryFallbackSVG(foto.id)}
+        </div>
+        <p class="p-body" style="font-size:27px; background:#ffffff; padding:18px 24px; border-radius:20px;">${foto.deskripsi}</p>
+      `;
+      document.getElementById('modal-detail').classList.add('open');
+    }
+    function closeDetailModal() {
+      SoundFX.click();
+      document.getElementById('modal-detail').classList.remove('open');
+    }
+  </script>
+
+  <script>
+    /* ============================================================================
+       BAGIAN 8: SLIDE 6 - TES AKHIR (10 SOAL + HADIAH, KONFETI & GRAFIK)
+       ============================================================================ */
+    let selectedMatchLeft = null;
+    let fireworksAnimId = null;
+
+    function isPosttestQuestionAnswered(q) {
+      const ans = AppState.posttestAnswers[q.id];
+      if (q.tipe === 'match') {
+        return ans && Object.keys(ans).length === q.pasangan.length;
+      }
+      return ans !== undefined && ans !== null;
+    }
+
+    function evaluatePosttestQuestion(q) {
+      const ans = AppState.posttestAnswers[q.id];
+      if (q.tipe === 'match') {
+        if (!ans) return false;
+        return q.pasangan.every(p => ans[p.id] === p.kanan);
+      }
+      return ans === q.jawabanBenar;
+    }
+
+    function renderSlidePosttest(container) {
+      if (fireworksAnimId) { cancelAnimationFrame(fireworksAnimId); fireworksAnimId = null; }
+
+      if (AppState.posttestPhase === 'countdown') {
+        document.getElementById('stage').className = 'theme-reward';
+        hideMascot();
+        container.innerHTML = `
+          <div class="slide-anim" style="align-items:center; justify-content:center; text-align:center;">
+            <div style="font-family:var(--font-display); font-size:48px; color:#fef08a; margin-bottom:18px;">
+              🎁 Menghitung Nilai Petualanganmu...
+            </div>
+            <div id="countdown-num" style="font-family:var(--font-display); font-size:180px; color:#ffffff; text-shadow:0 12px 32px rgba(250,204,21,0.5); animation:pulseSoft 0.7s infinite;">3</div>
+          </div>
+        `;
+        return;
+      }
+
+      if (AppState.posttestPhase === 'result') {
+        renderPosttestResult(container);
+        return;
+      }
+
+      document.getElementById('stage').className = '';
+      const q = CONFIG_MPI.posttestSoal[AppState.posttestIndex];
+      const ans = AppState.posttestAnswers[q.id];
+      const total = CONFIG_MPI.posttestSoal.length;
+      const doneCount = CONFIG_MPI.posttestSoal.filter(isPosttestQuestionAnswered).length;
+
+      setMascot('semangat', `Soal ${AppState.posttestIndex + 1} dari ${total}. Kerjakan dengan tenang ya, hasilnya muncul di akhir!`);
+
+      let bodyHtml = '';
+      if (q.tipe === 'mc') {
+        const huruf = ['A', 'B', 'C', 'D'];
+        bodyHtml = `
+          <div class="grid-2" style="flex:1; grid-template-rows:1fr 1fr; gap:18px; align-items:stretch;">
+            ${q.pilihan.map((opt, idx) => `
+              <button type="button" onclick="setPosttestMC(${q.id}, ${idx})"
+                class="quiz-option ${ans === idx ? 'selected-neutral' : ''}"
+                style="flex-direction:row; justify-content:flex-start; text-align:left; gap:18px; padding:18px 24px;">
+                <span style="display:inline-flex; align-items:center; justify-content:center; width:54px; height:54px; border-radius:16px; background:${ans === idx ? '#0284c7' : '#e0f2fe'}; color:${ans === idx ? '#fff' : '#0369a1'}; font-family:var(--font-display); font-size:28px; flex-shrink:0;">
+                  ${huruf[idx]}
+                </span>
+                <span style="font-family:var(--font-display); font-size:26px; color:#0f172a; line-height:1.25;">${opt}</span>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else if (q.tipe === 'tf') {
+        bodyHtml = `
+          <div class="grid-2" style="flex:1; gap:28px; align-items:stretch; max-height:300px; margin:auto 0;">
+            ${q.pilihan.map((opt, idx) => `
+              <button type="button" onclick="setPosttestMC(${q.id}, ${idx})"
+                class="quiz-option ${ans === idx ? 'selected-neutral' : ''}"
+                style="gap:14px;">
+                <div style="font-size:84px; line-height:1;">${opt.ikon}</div>
+                <div style="font-family:var(--font-display); font-size:40px; color:#0c4a6e;">${opt.label}</div>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else {
+        /* Soal Drag & Drop / Tap Pasangan */
+        const curMap = ans || {};
+        const rightItems = q.pasangan.map(p => p.kanan).slice().sort(); // urutan alfabet agar teracak konsisten
+        bodyHtml = `
+          <div class="grid-2" style="flex:1; gap:26px; align-items:stretch;">
+            <!-- Kolom Kiri (Bisa Diseret atau Disentuh) -->
+            <div style="display:flex; flex-direction:column; gap:14px; justify-content:center;">
+              <div style="font-size:20px; font-weight:800; color:#0369a1;">1️⃣ Seret kartu ini (atau sentuh lalu pilih pasangan di kanan):</div>
+              ${q.pasangan.map(p => {
+                const isSel = selectedMatchLeft === p.id;
+                const pairedVal = curMap[p.id];
+                return `
+                  <div class="drag-chip posttest-drag-left" data-left-id="${p.id}"
+                    onclick="selectMatchLeft('${p.id}')"
+                    style="background:${isSel ? '#fef08a' : pairedVal ? '#e0f2fe' : '#ffffff'}; border:4px solid ${isSel ? '#eab308' : pairedVal ? '#0284c7' : '#bae6fd'}; border-radius:20px; padding:16px 22px; font-family:var(--font-display); font-size:25px; color:#0f172a; box-shadow:0 6px 0 #bae6fd; display:flex; align-items:center; justify-content:space-between; cursor:pointer;">
+                    <span>${p.kiri}</span>
+                    <span style="font-size:19px; color:#0369a1;">${pairedVal ? '🔗 ' + pairedVal : isSel ? '👉 Pilih di kanan' : '✥ Seret / Sentuh'}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Kolom Kanan (Drop Zone Pasangan) -->
+            <div style="display:flex; flex-direction:column; gap:14px; justify-content:center;">
+              <div style="font-size:20px; font-weight:800; color:#15803d;">2️⃣ Lepaskan / sentuh kotak pasangan yang tepat:</div>
+              ${rightItems.map(rText => {
+                const matchedLeft = q.pasangan.find(p => curMap[p.id] === rText);
+                return `
+                  <button type="button" class="drop-zone posttest-drop-right" data-right-text="${escapeHtml(rText)}"
+                    onclick="assignMatchRight('${escapeHtml(rText)}')"
+                    style="background:${matchedLeft ? '#dcfce7' : '#ffffff'}; border:4px ${matchedLeft ? 'solid #22c55e' : 'dashed #94a3b8'}; border-radius:20px; padding:16px 22px; text-align:left; font-family:var(--font-display); font-size:24px; color:#0f172a; cursor:pointer; display:flex; align-items:center; justify-content:space-between; min-height:76px;">
+                    <span>${rText}</span>
+                    ${matchedLeft ? `<span style="font-size:19px; color:#15803d; background:#fff; padding:4px 10px; border-radius:12px;">${matchedLeft.kiri}</span>` : ''}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="slide-anim" style="gap:14px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <div style="font-family:var(--font-display); font-size:32px; color:#0c4a6e;">
+              🏆 Tes Akhir · Soal ${AppState.posttestIndex + 1} dari ${total}
+            </div>
+            <div style="display:flex; gap:8px;">
+              ${CONFIG_MPI.posttestSoal.map((item, i) => {
+                const filled = isPosttestQuestionAnswered(item);
+                return `<button type="button" onclick="jumpPosttestQ(${i})"
+                  style="width:42px; height:42px; border-radius:12px; border:3px solid ${i === AppState.posttestIndex ? '#ea580c' : '#fff'}; background:${i === AppState.posttestIndex ? '#f97316' : filled ? '#0ea5e9' : 'rgba(255,255,255,0.85)'}; color:${i === AppState.posttestIndex || filled ? '#fff' : '#0f172a'}; font-family:var(--font-display); font-size:20px; cursor:pointer;">${i + 1}</button>`;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="card-panel" style="padding:16px 26px; display:flex; align-items:center; gap:18px;">
+            <div style="font-size:54px; line-height:1;">${q.ikonSoal}</div>
+            <h2 style="font-family:var(--font-display); font-size:32px; margin:0; color:#0f172a; line-height:1.25;">${q.pertanyaan}</h2>
+          </div>
+
+          ${bodyHtml}
+
+          <div style="display:flex; align-items:center; justify-content:flex-end; gap:16px; min-height:72px;">
+            <button type="button" class="btn-3d btn-white" ${AppState.posttestIndex === 0 ? 'disabled' : ''} onclick="stepPosttestQ(-1)">◀ Soal Sebelumnya</button>
+            ${AppState.posttestIndex < total - 1
+              ? `<button type="button" class="btn-3d btn-green" onclick="stepPosttestQ(1)">Soal Berikutnya ▶</button>`
+              : `<button type="button" class="btn-3d btn-orange btn-giant" style="min-height:70px; font-size:27px;" onclick="finishPosttest()">
+                   🏆 Lihat Hasil Tes (${doneCount}/${total} Terjawab)
+                 </button>`
+            }
+          </div>
+        </div>
+      `;
+
+      if (q.tipe === 'match') bindPosttestDrag(q.id);
+    }
+
+    function setPosttestMC(qId, optIdx) {
+      AppState.posttestAnswers[qId] = optIdx;
+      SoundFX.click();
+      renderApp();
+    }
+    function jumpPosttestQ(i) {
+      selectedMatchLeft = null;
+      AppState.posttestIndex = i;
+      SoundFX.click();
+      renderApp();
+    }
+    function stepPosttestQ(d) {
+      selectedMatchLeft = null;
+      AppState.posttestIndex = Math.max(0, Math.min(CONFIG_MPI.posttestSoal.length - 1, AppState.posttestIndex + d));
+      SoundFX.click();
+      renderApp();
+    }
+    function selectMatchLeft(leftId) {
+      selectedMatchLeft = selectedMatchLeft === leftId ? null : leftId;
+      SoundFX.click();
+      renderApp();
+    }
+    function assignMatchRight(rightText) {
+      if (!selectedMatchLeft) return;
+      const q = CONFIG_MPI.posttestSoal[AppState.posttestIndex];
+      const map = { ...(AppState.posttestAnswers[q.id] || {}) };
+      // Hapus pemakaian kanan sebelumnya jika sudah terpasang di item lain
+      Object.keys(map).forEach(k => { if (map[k] === rightText) delete map[k]; });
+      map[selectedMatchLeft] = rightText;
+      AppState.posttestAnswers[q.id] = map;
+      selectedMatchLeft = null;
+      SoundFX.pop();
+      renderApp();
+    }
+
+    function bindPosttestDrag(qId) {
+      const leftEls = document.querySelectorAll('.posttest-drag-left');
+      const rightEls = document.querySelectorAll('.posttest-drop-right');
+      leftEls.forEach(el => {
+        let sx = 0, sy = 0, dragging = false, moved = false;
+        el.addEventListener('pointerdown', (e) => {
+          dragging = true; moved = false;
+          el.setPointerCapture(e.pointerId);
+          const pt = getStageCoords(e.clientX, e.clientY);
+          sx = pt.x; sy = pt.y;
+        });
+        el.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          const pt = getStageCoords(e.clientX, e.clientY);
+          if (Math.hypot(pt.x - sx, pt.y - sy) > 10) {
+            moved = true;
+            el.classList.add('is-dragging');
+            el.style.transform = `translate(${pt.x - sx}px, ${pt.y - sy}px) scale(1.03)`;
+            rightEls.forEach(rz => {
+              const r = rz.getBoundingClientRect();
+              rz.classList.toggle('drop-hover', e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom);
+            });
+          }
+        });
+        el.addEventListener('pointerup', (e) => {
+          if (!dragging) return;
+          dragging = false;
+          el.classList.remove('is-dragging');
+          el.style.transform = '';
+          rightEls.forEach(rz => rz.classList.remove('drop-hover'));
+          if (moved) {
+            const leftId = el.getAttribute('data-left-id');
+            rightEls.forEach(rz => {
+              const r = rz.getBoundingClientRect();
+              if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) {
+                selectedMatchLeft = leftId;
+                assignMatchRight(rz.getAttribute('data-right-text'));
+              }
+            });
+          }
+        });
+      });
+    }
+
+    function finishPosttest() {
+      const correctCount = CONFIG_MPI.posttestSoal.filter(evaluatePosttestQuestion).length;
+      AppState.posttestScorePercent = Math.round((correctCount / CONFIG_MPI.posttestSoal.length) * 100);
+      AppState.posttestPhase = 'countdown';
+      renderApp();
+
+      let count = 3;
+      SoundFX.tick();
+      const timer = setInterval(() => {
+        count--;
+        const numEl = document.getElementById('countdown-num');
+        if (count > 0) {
+          SoundFX.tick();
+          if (numEl) numEl.textContent = count;
+        } else {
+          clearInterval(timer);
+          AppState.posttestPhase = 'result';
+          SoundFX.win();
+          renderApp();
+        }
+      }, 700);
+    }
+
+    function getBadgeInfo(score) {
+      if (score >= 90) return { nama: 'Penjaga Bumi Super', ikon: '🦸🌍', pesan: 'Luar biasa! Kamu benar-benar memahami cara menjaga Bumi tetap sehat!', bintang: 3 };
+      if (score >= 70) return { nama: 'Pahlawan Hijau', ikon: '🌿🏅', pesan: 'Bagus sekali! Pengetahuanmu tentang efek rumah kaca sudah hebat!', bintang: 2 };
+      return { nama: 'Calon Pahlawan Bumi', ikon: '🌱⭐', pesan: 'Semangat terus! Setiap langkah belajarmu membuat Bumi makin tersenyum!', bintang: 1 };
+    }
+
+    function renderPosttestResult(container) {
+      document.getElementById('stage').className = 'theme-reward';
+      hideMascot();
+      const score = AppState.posttestScorePercent;
+      const badge = getBadgeInfo(score);
+      const prePct = AppState.pretestScorePercent !== null ? AppState.pretestScorePercent : null;
+      const preStars = prePct !== null ? (prePct >= 80 ? 3 : prePct >= 40 ? 2 : 1) : null;
+      const starDiff = preStars !== null ? (badge.bintang - preStars) : null;
+
+      container.innerHTML = `
+        <div class="slide-anim" style="position:relative; justify-content:center;">
+          <canvas id="canvas-fireworks" width="1536" height="720" style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:0;"></canvas>
+
+          <div style="position:relative; z-index:2; display:grid; grid-template-columns:1fr 1fr; gap:28px; align-items:center; height:100%;">
+            <!-- Kiri: Piala 3D & Skor Hadiah -->
+            <div class="card-panel anim-pop" style="text-align:center; display:flex; flex-direction:column; align-items:center; gap:12px; color:#0f172a; padding:28px;">
+              <!-- Piala 3D SVG -->
+              <svg width="136" height="136" viewBox="0 0 140 140">
+                <defs>
+                  <linearGradient id="gold3d" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#eab308"/><stop offset="100%" stop-color="#ca8a04"/>
+                  </linearGradient>
+                </defs>
+                <path d="M32 34 H108 V62 C108 86 90 98 70 98 C50 98 32 86 32 62 Z" fill="url(#gold3d)" stroke="#854d0e" stroke-width="4"/>
+                <path d="M32 42 H18 C16 62 24 72 34 72" fill="none" stroke="#ca8a04" stroke-width="7" stroke-linecap="round"/>
+                <path d="M108 42 H122 C124 62 116 72 106 72" fill="none" stroke="#ca8a04" stroke-width="7" stroke-linecap="round"/>
+                <rect x="61" y="96" width="18" height="20" fill="#ca8a04"/>
+                <rect x="44" y="114" width="52" height="14" rx="6" fill="#78350f"/>
+                <text x="70" y="70" text-anchor="middle" font-size="32">🌍</text>
+              </svg>
+
+              <div style="font-size:48px; line-height:1;">${'⭐'.repeat(badge.bintang)}${'☆'.repeat(3 - badge.bintang)}</div>
+              <div style="font-family:var(--font-display); font-size:66px; color:#0c4a6e; line-height:1; font-variant-numeric:tabular-nums;">${score} / 100</div>
+              <div style="background:#fef08a; border:3px solid #eab308; padding:8px 22px; border-radius:18px; font-family:var(--font-display); font-size:30px; color:#713f12;">
+                ${badge.ikon} ${badge.nama}
+              </div>
+              <p class="p-body" style="font-size:23px;">${badge.pesan}</p>
+            </div>
+
+            <!-- Kanan: Perbandingan Pretest vs Posttest & Tombol Aksi -->
+            <div class="card-panel anim-pop" style="color:#0f172a; display:flex; flex-direction:column; justify-content:space-between; gap:16px; height:100%; max-height:580px;">
+              <div>
+                <h3 style="font-family:var(--font-display); font-size:32px; margin:0 0 6px 0; color:#0c4a6e;">📊 Perkembangan Belajarmu</h3>
+                <p class="p-sub" style="font-size:20px;">
+                  ${prePct !== null
+                    ? (starDiff > 0 ? `Keren! Kamu naik ${starDiff} bintang dibanding pretest!` : score >= prePct ? 'Hebat! Kamu mempertahankan dan memperkuat belajarmu!' : 'Ayo lihat pembahasannya agar makin paham!')
+                    : 'Bandingkan skor tes akhirmu dengan target belajar!'
+                  }
+                </p>
+              </div>
+
+              <!-- Grafik Batang Sederhana -->
+              <div style="background:#f8fafc; border:3px solid #e2e8f0; border-radius:22px; padding:20px 24px; display:flex; align-items:flex-end; justify-content:space-around; height:235px;">
+                <div style="display:flex; flex-direction:column; align-items:center; gap:8px; width:180px;">
+                  <div style="font-family:var(--font-display); font-size:26px; color:#0369a1; font-variant-numeric:tabular-nums;">${prePct !== null ? prePct : '—'}</div>
+                  <div style="width:90px; height:${prePct !== null ? Math.max(24, prePct * 1.35) : 24}px; background:#38bdf8; border-radius:14px 14px 4px 4px; border:3px solid #0284c7;"></div>
+                  <div style="font-size:21px; font-weight:800;">Pretest</div>
+                </div>
+                <div style="display:flex; flex-direction:column; align-items:center; gap:8px; width:180px;">
+                  <div style="font-family:var(--font-display); font-size:26px; color:#15803d; font-variant-numeric:tabular-nums;">${score}</div>
+                  <div style="width:90px; height:${Math.max(24, score * 1.35)}px; background:#22c55e; border-radius:14px 14px 4px 4px; border:3px solid #15803d;"></div>
+                  <div style="font-size:21px; font-weight:800;">Tes Akhir</div>
+                </div>
+              </div>
+
+              <div style="display:flex; flex-direction:column; gap:12px;">
+                <button type="button" class="btn-3d btn-yellow" style="width:100%;" onclick="openPosttestReviewModal()">
+                  📋 Buka Ringkasan &amp; Pembahasan 10 Soal
+                </button>
+                <div style="display:flex; gap:14px;">
+                  <button type="button" class="btn-3d btn-white" style="flex:1;" onclick="resetPosttest()">🔄 Ulangi Tes</button>
+                  <button type="button" class="btn-3d btn-green" style="flex:1.4;" onclick="goToSlide(10)">Lanjut ke Kesimpulan ➜</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      startFireworksCanvas();
+    }
+
+    function openPosttestReviewModal() {
+      SoundFX.click();
+      const box = document.getElementById('modal-detail-body');
+      box.innerHTML = `
+        <div style="display:flex; align-items:center; justify-content:space-between;">
+          <h3 class="h-slide" style="font-size:34px; margin:0;">📋 Pembahasan Hasil Tes Akhir</h3>
+          <button type="button" class="btn-3d btn-coral" onclick="closeDetailModal()">✖ Tutup</button>
+        </div>
+        <div style="overflow-y:auto; max-height:620px; display:flex; flex-direction:column; gap:12px; padding-right:8px;">
+          ${CONFIG_MPI.posttestSoal.map((q, idx) => {
+            const ok = evaluatePosttestQuestion(q);
+            return `
+              <details style="background:#ffffff; border:3px solid ${ok ? '#4ade80' : '#fda4af'}; border-radius:18px; padding:14px 18px;">
+                <summary style="cursor:pointer; font-family:var(--font-display); font-size:22px; color:#0f172a; display:flex; align-items:center; justify-content:space-between;">
+                  <span>${ok ? '✅' : '💡'} Soal ${idx + 1}: ${escapeHtml(q.pertanyaan)}</span>
+                  <span style="font-size:18px; color:${ok ? '#15803d' : '#be123c'};">${ok ? 'Benar' : 'Perlu Dilihat'} ▾</span>
+                </summary>
+                <div style="margin-top:10px; padding-top:10px; border-top:2px dashed #e2e8f0; font-size:20px; font-weight:700; color:#334155;">
+                  💡 ${escapeHtml(q.pembahasan)}
+                </div>
+              </details>`;
+          }).join('')}
+        </div>
+      `;
+      document.getElementById('modal-detail').classList.add('open');
+    }
+
+    function resetPosttest() {
+      SoundFX.click();
+      AppState.posttestIndex = 0;
+      AppState.posttestAnswers = {};
+      AppState.posttestPhase = 'quiz';
+      selectedMatchLeft = null;
+      renderApp();
+    }
+
+    function startFireworksCanvas() {
+      const c = document.getElementById('canvas-fireworks');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const colors = ['#fde047', '#4ade80', '#38bdf8', '#fb7185', '#fb923c', '#ffffff'];
+      const particles = Array.from({length: 64}).map((_, i) => ({
+        x: Math.random() * 1536,
+        y: Math.random() * 720,
+        vx: (Math.random() - 0.5) * 3.2,
+        vy: 1.5 + Math.random() * 2.5,
+        size: 6 + Math.random() * 8,
+        col: colors[i % colors.length],
+        rot: Math.random() * Math.PI
+      }));
+      function loop() {
+        if (!document.getElementById('canvas-fireworks')) return;
+        ctx.clearRect(0, 0, 1536, 720);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += 0.08;
+          if (p.y > 740) { p.y = -20; p.x = Math.random() * 1536; }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = p.col;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          ctx.restore();
+        });
+        fireworksAnimId = requestAnimationFrame(loop);
+      }
+      fireworksAnimId = requestAnimationFrame(loop);
+    }
+
+    /* ============================================================================
+       BAGIAN 9: SLIDE 7 (KESIMPULAN INTERAKTIF) & SLIDE 8 (REFLEKSI + SERTIFIKAT)
+       ============================================================================ */
+    const KESIMPULAN_DATA = [
+      { ikon: '🧣', awal: '1. Efek rumah kaca alami membuat Bumi tetap ', kunci: 'hangat', akhir: ' sehingga nyaman dihuni.' },
+      { ikon: '🏭', awal: '2. Gas rumah kaca yang ', kunci: 'berlebihan', akhir: ' membuat Bumi terlalu panas.' },
+      { ikon: '🐻‍❄️', awal: '3. Dampaknya merugikan manusia, hewan, dan ', kunci: 'alam', akhir: ' di sekitar kita.' },
+      { ikon: '🌱', awal: '4. Kita bisa menolong Bumi lewat ', kunci: 'kebiasaan baik', akhir: ' setiap hari!' }
+    ];
+    const KESIMPULAN_BANK = ['berlebihan', 'kebiasaan baik', 'hangat', 'alam'];
+
+    function renderSlideKesimpulan(container) {
+      document.getElementById('stage').className = 'theme-green';
+      const allDone = AppState.kesimpulanPlaced.every((v, i) => v === KESIMPULAN_DATA[i].kunci);
+      setMascot(allDone ? 'bangga' : 'senang', allDone
+        ? 'Sempurna! Semua kalimat ringkasan sudah rapi! Ayo lanjut ke refleksi!'
+        : 'Sentuh kata di atas, lalu sentuh kotak kosong pada kalimat yang tepat!'
+      );
+
+      const usedWords = AppState.kesimpulanPlaced.filter(Boolean);
+
+      container.innerHTML = `
+        <div class="slide-anim" style="justify-content:space-between; gap:14px;">
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <div>
+              <h2 class="h-slide" style="font-size:46px; margin:0; color:#14532d;">🧩 Kesimpulan Petualangan</h2>
+              <p class="p-sub" style="font-size:23px; color:#166534;">Rapikan 4 poin penting berikut dengan memilih kata yang tepat!</p>
+            </div>
+            ${!allDone ? `<button type="button" class="btn-3d btn-white" onclick="autoFillKesimpulan()">✨ Rapikan Otomatis</button>` : ''}
+          </div>
+
+          <!-- Bank Kata -->
+          <div class="card-panel" style="padding:14px 24px; display:flex; align-items:center; justify-content:center; gap:18px;">
+            <span style="font-size:22px; font-weight:800; color:#0c4a6e;">Pilih Kata:</span>
+            ${KESIMPULAN_BANK.map(w => {
+              const used = usedWords.includes(w);
+              const sel = AppState.kesimpulanSelectedWord === w;
+              return `
+                <button type="button" ${used ? 'disabled' : ''} onclick="selectKesimpulanWord('${w}')"
+                  class="btn-3d ${sel ? 'btn-orange' : used ? 'btn-white' : 'btn-yellow'}"
+                  style="min-height:58px; font-size:24px; opacity:${used ? 0.35 : 1};">
+                  ${w}
+                </button>`;
+            }).join('')}
+          </div>
+
+          <!-- 4 Kalimat Rumpang -->
+          <div class="grid-2" style="flex:1; grid-template-rows:1fr 1fr; gap:18px; align-items:stretch;">
+            ${KESIMPULAN_DATA.map((row, idx) => {
+              const placed = AppState.kesimpulanPlaced[idx];
+              const isRight = placed === row.kunci;
+              return `
+                <button type="button" onclick="placeKesimpulanWord(${idx})" class="card-panel"
+                  style="cursor:pointer; text-align:left; display:flex; align-items:center; gap:18px; border:4px solid ${isRight ? '#22c55e' : '#bae6fd'}; background:${isRight ? '#f0fdf4' : '#ffffff'};">
+                  <div style="font-size:56px; line-height:1; flex-shrink:0;">${row.ikon}</div>
+                  <div style="font-family:var(--font-display); font-size:26px; line-height:1.4; color:#0f172a;">
+                    ${row.awal}
+                    <span style="display:inline-block; min-width:165px; text-align:center; padding:4px 16px; border-radius:14px; background:${isRight ? '#22c55e' : '#fef08a'}; color:${isRight ? '#ffffff' : '#713f12'}; border:3px dashed ${isRight ? '#15803d' : '#eab308'};">
+                      ${placed ? placed + ' ✅' : '[ sentuh ]'}
+                    </span>
+                    ${row.akhir}
+                  </div>
+                </button>`;
+            }).join('')}
+          </div>
+
+          <div style="display:flex; justify-content:flex-end;">
+            <button type="button" class="btn-3d btn-green btn-giant" onclick="goToSlide(11)">🎖️ Lanjut ke Refleksi &amp; Sertifikat ➜</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectKesimpulanWord(w) {
+      AppState.kesimpulanSelectedWord = AppState.kesimpulanSelectedWord === w ? null : w;
+      SoundFX.click();
+      renderApp();
+    }
+    function placeKesimpulanWord(idx) {
+      const targetWord = AppState.kesimpulanSelectedWord;
+      if (!targetWord) {
+        // Jika belum memilih kata, berikan petunjuk lembut
+        SoundFX.click();
+        setMascot('semangat', 'Pilih dulu salah satu kata berwarna kuning di atas, lalu sentuh kalimat ini ya!');
+        return;
+      }
+      if (targetWord === KESIMPULAN_DATA[idx].kunci) {
+        AppState.kesimpulanPlaced[idx] = targetWord;
+        AppState.kesimpulanSelectedWord = null;
+        SoundFX.correct();
+        renderApp();
+      } else {
+        SoundFX.wrong();
+        setMascot('semangat', 'Hmm, kata itu belum cocok di kalimat ini. Coba pasangkan di kalimat lain ya!');
+      }
+    }
+    function autoFillKesimpulan() {
+      KESIMPULAN_DATA.forEach((d, i) => { AppState.kesimpulanPlaced[i] = d.kunci; });
+      AppState.kesimpulanSelectedWord = null;
+      SoundFX.correct();
+      renderApp();
+    }
+
+    /* --- SLIDE 8: REFLEKSI & SERTIFIKAT PENJAGA BUMI --- */
+    const PLEDGE_OPTIONS = [
+      'Matikan lampu saat tidak dipakai',
+      'Menanam dan menyiram pohon',
+      'Jalan kaki atau bersepeda ke tempat dekat',
+      'Tidak membakar sampah & rajin daur ulang',
+      'Menghemat kertas dan air bersih'
+    ];
+
+    function getTanggalIndonesia() {
+      const bulan = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+      const d = new Date();
+      return `${d.getDate()} ${bulan[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    function renderSlideRefleksi(container) {
+      document.getElementById('stage').className = 'theme-green';
+      setMascot('melambai', 'Terima kasih, Penjaga Bumi! Pilih perasaanmu dan janjimu untuk mendapatkan Sertifikat!');
+
+      const badge = getBadgeInfo(AppState.posttestScorePercent || 80);
+      const displayName = AppState.studentName.trim() || 'Penjaga Bumi Hebat';
+      const today = getTanggalIndonesia();
+
+      container.innerHTML = `
+        <div class="slide-anim">
+          <div class="grid-2" style="gap:24px; align-items:stretch; height:100%;">
+            <!-- Kiri: Refleksi & Janji -->
+            <div class="card-panel print-hide" style="display:flex; flex-direction:column; justify-content:space-between; gap:12px; padding:22px 26px;">
+              <div>
+                <h2 class="h-slide" style="font-size:34px; margin:0 0 8px 0; color:#14532d;">💭 1. Bagaimana Perasaanmu?</h2>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px;">
+                  ${[
+                    { id: 'paham', emoji: '🤩', label: 'Paham Banget!' },
+                    { id: 'lumayan', emoji: '🙂', label: 'Lumayan Paham' },
+                    { id: 'bingung', emoji: '🤔', label: 'Masih Bingung' }
+                  ].map(f => `
+                    <button type="button" onclick="pickFeeling('${f.id}')" class="quiz-option ${AppState.feeling === f.id ? 'is-correct' : ''}"
+                      style="min-height:86px; padding:8px; gap:4px;">
+                      <span style="font-size:38px; line-height:1;">${f.emoji}</span>
+                      <span style="font-family:var(--font-display); font-size:20px;">${f.label}</span>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div>
+                <h3 style="font-family:var(--font-display); font-size:28px; margin:0 0 8px 0; color:#0c4a6e;">🌱 2. Janji Penjaga Bumi (Pilih 1–3 aksi):</h3>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  ${PLEDGE_OPTIONS.map((p, idx) => {
+                    const checked = AppState.pledges.includes(p);
+                    return `
+                      <button type="button" onclick="togglePledge(${idx})"
+                        style="display:flex; align-items:center; gap:12px; padding:10px 16px; border-radius:16px; border:3px solid ${checked ? '#16a34a' : '#cbd5e1'}; background:${checked ? '#dcfce7' : '#ffffff'}; font-size:20px; font-weight:800; color:#0f172a; cursor:pointer; text-align:left;">
+                        <span style="font-size:24px;">${checked ? '✅' : '⬜'}</span>
+                        <span>${p}</span>
+                      </button>`;
+                  }).join('')}
+                </div>
+              </div>
+
+              <div style="background:#fef9c3; border:3px solid #fde047; border-radius:18px; padding:12px 16px;">
+                <div style="font-family:var(--font-display); font-size:22px; color:#713f12;">🗣️ Diskusi Kelas:</div>
+                <div style="font-size:20px; font-weight:800; color:#422006;">"Apa satu hal yang bisa kamu lakukan di rumah hari ini?"</div>
+              </div>
+            </div>
+
+            <!-- Kanan: Sertifikat Penjaga Bumi Digital -->
+            <div style="display:flex; flex-direction:column; justify-content:space-between; gap:14px;">
+              <div class="card-panel certificate-print-area" style="flex:1; background:linear-gradient(135deg,#fffbeb 0%,#ffffff 50%,#f0fdf4 100%); border:8px solid #eab308; padding:24px 28px; display:flex; flex-direction:column; justify-content:space-between; text-align:center; position:relative;">
+                <div>
+                  <div style="font-size:20px; font-weight:900; color:#ca8a04; letter-spacing:1px;">SERTIFIKAT PENGHARGAAN</div>
+                  <h3 style="font-family:var(--font-display); font-size:40px; color:#0c4a6e; margin:4px 0;">🏅 PENJAGA BUMI HEBAT</h3>
+                  <div style="font-size:20px; font-weight:700; color:#475569;">Diberikan dengan bangga kepada:</div>
+                  <input type="text" class="input-big print-hide" style="height:54px; text-align:center; margin:8px auto; max-width:460px; font-size:28px; font-family:var(--font-display); color:#15803d;"
+                    value="${escapeHtml(AppState.studentName)}" placeholder="Ketik Nama Siswa / Kelompok"
+                    oninput="updateRefleksiName(this.value)" />
+                  <div style="font-family:var(--font-display); font-size:32px; color:#15803d; margin-top:4px;" id="cert-name-preview">${escapeHtml(displayName)}</div>
+                </div>
+
+                <div style="background:rgba(255,255,255,0.88); border:2px solid #bbf7d0; border-radius:18px; padding:12px 18px; text-align:left;">
+                  <div style="font-size:19px; font-weight:900; color:#15803d; margin-bottom:4px;">Berjanji menjaga Bumi dengan:</div>
+                  <ul style="margin:0; padding-left:22px; font-size:20px; font-weight:800; color:#1e293b; line-height:1.4;">
+                    ${(AppState.pledges.length ? AppState.pledges : ['Menjaga Bumi tetap sejuk']).map(p => `<li>${escapeHtml(p)}</li>`).join('')}
+                  </ul>
+                </div>
+
+                <div style="display:flex; align-items:center; justify-content:space-between; font-size:19px; font-weight:800; color:#475569; padding-top:6px;">
+                  <span>📅 ${today}</span>
+                  <span>${badge.ikon} ${badge.nama}</span>
+                </div>
+              </div>
+
+              <div class="print-hide" style="display:flex; gap:12px;">
+                <button type="button" class="btn-3d btn-white" style="flex:1; font-size:21px;" onclick="window.print()">🖨️ Cetak</button>
+                <button type="button" class="btn-3d btn-orange" style="flex:1.2; font-size:21px;" onclick="saveCertificatePNG()">💾 Simpan Gambar</button>
+                <button type="button" class="btn-3d btn-green" style="flex:1.3; font-size:21px;" onclick="goToSlide(0)">🏠 Kembali ke Awal</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function pickFeeling(id) {
+      AppState.feeling = id;
+      SoundFX.pop();
+      renderApp();
+      if (id === 'bingung') setMascot('semangat', 'Tidak apa-apa! Kamu bisa buka Peta Menu untuk mengulang bagian yang ingin dipahami lagi!');
+      else setMascot('melambai', 'Terima kasih, Penjaga Bumi! Teruslah menyayangi Bumi kita ya!');
+    }
+
+    function togglePledge(idx) {
+      const p = PLEDGE_OPTIONS[idx];
+      const pos = AppState.pledges.indexOf(p);
+      if (pos >= 0) {
+        if (AppState.pledges.length > 1) AppState.pledges.splice(pos, 1);
+      } else {
+        if (AppState.pledges.length >= 3) AppState.pledges.shift();
+        AppState.pledges.push(p);
+      }
+      SoundFX.pop();
+      renderApp();
+    }
+
+    function updateRefleksiName(val) {
+      AppState.studentName = val;
+      updateTopBar();
+      const prev = document.getElementById('cert-name-preview');
+      if (prev) prev.textContent = val.trim() || 'Penjaga Bumi Hebat';
+    }
+
+    function saveCertificatePNG() {
+      SoundFX.win();
+      const c = document.createElement('canvas');
+      c.width = 1200; c.height = 800;
+      const ctx = c.getContext('2d');
+      const g = ctx.createLinearGradient(0, 0, 1200, 800);
+      g.addColorStop(0, '#fffbeb'); g.addColorStop(0.5, '#ffffff'); g.addColorStop(1, '#dcfce7');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, 1200, 800);
+      ctx.strokeStyle = '#eab308'; ctx.lineWidth = 24; ctx.strokeRect(24, 24, 1152, 752);
+      ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 6; ctx.strokeRect(48, 48, 1104, 704);
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#ca8a04'; ctx.font = 'bold 30px sans-serif';
+      ctx.fillText('SERTIFIKAT PENGHARGAAN', 600, 130);
+      ctx.fillStyle = '#0c4a6e'; ctx.font = 'bold 58px sans-serif';
+      ctx.fillText('PENJAGA BUMI HEBAT', 600, 205);
+      ctx.fillStyle = '#475569'; ctx.font = '28px sans-serif';
+      ctx.fillText('Diberikan dengan bangga kepada:', 600, 275);
+      ctx.fillStyle = '#15803d'; ctx.font = 'bold 54px sans-serif';
+      ctx.fillText(AppState.studentName.trim() || 'Penjaga Bumi Hebat', 600, 355);
+
+      ctx.fillStyle = '#1e293b'; ctx.font = 'bold 28px sans-serif';
+      ctx.fillText('Berjanji menjaga Bumi tetap sejuk dengan:', 600, 440);
+      ctx.font = '26px sans-serif';
+      (AppState.pledges.length ? AppState.pledges : ['Menjaga Bumi tetap sejuk']).forEach((p, i) => {
+        ctx.fillText('✓ ' + p, 600, 495 + i * 44);
+      });
+
+      const badge = getBadgeInfo(AppState.posttestScorePercent || 80);
+      ctx.fillStyle = '#0369a1'; ctx.font = 'bold 26px sans-serif';
+      ctx.fillText(`${getTanggalIndonesia()}  •  ${badge.nama}`, 600, 690);
+
+      const link = document.createElement('a');
+      link.download = 'sertifikat-penjaga-bumi.png';
+      link.href = c.toDataURL('image/png');
+      link.click();
+    }
+
+    /* ============================================================================
+       BAGIAN 10: RENDER UTAMA & INISIALISASI
+       ============================================================================ */
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderApp() {
+      updateTopBar();
+      updateBottomNav();
+      const container = document.getElementById('slide-viewport');
+      const curId = SLIDE_FLOW[AppState.slideIndex].id;
+
+      if (curId === 'judul') renderSlideJudul(container);
+      else if (curId === 'tujuan') renderSlideTujuan(container);
+      else if (curId === 'pretest') renderSlidePretest(container);
+      else if (curId === 'materi-1') renderSlideMateri1(container);
+      else if (curId === 'materi-2') renderSlideMateri2(container);
+      else if (curId === 'materi-3') renderSlideMateri3(container);
+      else if (curId === 'materi-4') renderSlideMateri4(container);
+      else if (curId === 'materi-5') renderSlideMateri5(container);
+      else if (curId === 'simulasi') renderSlideSimulasi(container);
+      else if (curId === 'posttest') renderSlidePosttest(container);
+      else if (curId === 'kesimpulan') renderSlideKesimpulan(container);
+      else if (curId === 'refleksi') renderSlideRefleksi(container);
+    }
+
+    // Jalankan aplikasi saat halaman siap
+    renderApp();
+  </script>
+</body>
+</html>
